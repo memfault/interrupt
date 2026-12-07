@@ -17,3 +17,7 @@ _site/
 !.yarn/sdks
 !.yarn/versions
 .pnp.*
+
+# Local AI config
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
