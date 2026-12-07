@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  Source for img/interrupt-cover-1200px.png, the default social preview image
+  (og:image) set in _config.yml. Edit the text below, then run ./render.sh.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: "CircularStd";
+    font-weight: 400;
+    src: url("../../assets/fonts/CircularStd-Book.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "CircularStd";
+    font-weight: 700;
+    src: url("../../assets/fonts/CircularStd-Bold.woff2") format("woff2");
+  }
+
+  html, body {
+    margin: 0;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .cover {
+    box-sizing: border-box;
+    width: 1200px;
+    height: 630px;
+    /* Keep content well inside the edges; some sites crop previews slightly. */
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: "CircularStd", sans-serif;
+    color: #1a1a1a;
+  }
+
+  .logo {
+    width: 230px;
+    height: 230px;
+    margin-bottom: 28px;
+  }
+
+  .title {
+    font-size: 132px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -1px;
+    margin: 0 0 30px;
+  }
+
+  .byline {
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <img class="logo" src="../../img/interrupt-logo.svg" alt="">
+    <h1 class="title">Interrupt</h1>
+    <p class="byline">by Nordic Semiconductor</p>
+  </div>
+</body>
+</html>

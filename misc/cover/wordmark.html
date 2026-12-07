@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  Source for img/interrupt-wordmark.png and img/interrupt-wordmark-on-dark.png,
+  the logo + "Interrupt" image used in readme.md. Render with
+  ./render-wordmark.sh. Add #dark to the URL to preview the dark version.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: "CircularStd";
+    font-weight: 700;
+    src: url("../../assets/fonts/CircularStd-Bold.woff2") format("woff2");
+  }
+
+  html, body {
+    margin: 0;
+    width: 1200px;
+    height: 1000px;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  .wordmark {
+    box-sizing: border-box;
+    width: 1200px;
+    height: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: "CircularStd", sans-serif;
+    /* Light version: dark text, for GitHub's light theme */
+    color: #1f2328;
+  }
+
+  /* Dark version: light text, for GitHub's dark theme */
+  .dark .wordmark {
+    color: #f0f6fc;
+  }
+
+  .logo {
+    width: 500px;
+    height: 500px;
+    margin-bottom: 40px;
+  }
+
+  .title {
+    font-size: 260px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin: 0;
+  }
+</style>
+<script>
+  if (location.hash === "#dark") {
+    document.documentElement.className = "dark";
+  }
+</script>
+</head>
+<body>
+  <div class="wordmark">
+    <img class="logo" src="../../img/interrupt-logo.svg" alt="">
+    <h1 class="title">Interrupt</h1>
+  </div>
+</body>
+</html>
