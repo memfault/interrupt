@@ -763,7 +763,7 @@ Or if you work for a semiconductor company, maybe this will help sway you to inc
 
 If you have used the MTB before, I'd be especially curious to hear what you used it for, and what else you would have mentioned in a post about it!
 
-Either way, looking forward to hearing your thoughts in the discussion area below or [on the Interrupt Slack](https://interrupt-slack.herokuapp.com/).
+Either way, looking forward to hearing your thoughts in the discussion area below or [on the Interrupt Slack](https://interrupt.memfault.com/slack).
 
 {:.no_toc}
 

@@ -12,7 +12,7 @@ February & March. We're a little late with the February issue but we'll catch up
 <!-- excerpt end -->
 
 We hope you enjoy these links, and we look forward to hearing what you've been
-reading in the comments or [on the Interrupt Slack](https://interrupt-slack.herokuapp.com/).
+reading in the comments or [on the Interrupt Slack](https://interrupt.memfault.com/slack).
 
 ## Events
 

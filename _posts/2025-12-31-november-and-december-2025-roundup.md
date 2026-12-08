@@ -19,7 +19,7 @@ readers like you in the embedded community that keep pushing the space forward.
 <!-- excerpt end -->
 
 What have you been reading? Share in the comments or
-[on the Interrupt Slack](https://interrupt-slack.herokuapp.com/).
+[on the Interrupt Slack](https://interrupt.memfault.com/slack).
 
 ## Articles & Learnings
 
