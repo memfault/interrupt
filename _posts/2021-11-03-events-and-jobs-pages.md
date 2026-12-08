@@ -33,7 +33,7 @@ The events calendar can be subscribed to by using [this link](/events-calendar).
 
 ## New Jobs Page
 
-[The jobs page](/jobs) has been seeded with jobs postings from the [Interrupt Slack](https://interrupt-slack.herokuapp.com/) and from customers of Memfault who have asked us to help promote their listings.
+[The jobs page](/jobs) has been seeded with jobs postings from the [Interrupt Slack](https://interrupt.memfault.com/slack) and from customers of Memfault who have asked us to help promote their listings.
 
 We welcome everyone from the community to submit a job posting to the page and we'll do our best to get the word out. Like the events page, we'll do a quick low-pass filter on quality to make sure the events are relevant to the community.
 

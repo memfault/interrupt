@@ -8,7 +8,7 @@ tags: [python, gdb]
 
 About 6 years ago, when I was in my first few months at Pebble as a firmware engineer, I decided to take an entire workday to read through the majority of the GDB manual. It was by far one of my best decisions as an early professional engineer. After that day, I felt like I was 10x faster at debugging the Pebble firmware and our suite of unit tests. I even had a new `.gdbinit` script with a few macros and configuration flags to boot, which I continue to amend to this day.
 
-Over the years, I've learned from many firmware developers and am here writing this post to share what I've learned along the way. If you have any comments or suggestions about this post, I would love to hear from you in [Interrupt's Slack channel](https://interrupt-slack.herokuapp.com/).
+Over the years, I've learned from many firmware developers and am here writing this post to share what I've learned along the way. If you have any comments or suggestions about this post, I would love to hear from you in [Interrupt's Slack channel](https://interrupt.memfault.com/slack).
 
 <!-- excerpt start -->
 
@@ -975,7 +975,7 @@ Available Peripherals:
 
 I have only scratched the surface of what GDB is capable of and the commands and tools mentioned here are mostly built into the application itself. The real fun begins when you start extending GDB using it's Python API.
 
-What are your favorite commands in GDB or Python extensions that you've written? I would love to hear from you in [Interrupt's Slack channel](https://interrupt-slack.herokuapp.com/).
+What are your favorite commands in GDB or Python extensions that you've written? I would love to hear from you in [Interrupt's Slack channel](https://interrupt.memfault.com/slack).
 
 <!-- Interrupt Keep START -->
 

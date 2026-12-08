@@ -15,7 +15,7 @@ and tools that we've been excited about this January!
 <!-- excerpt end -->
 
 What have you been reading? Share in the comments or
-[on the Interrupt Slack](https://interrupt-slack.herokuapp.com/).
+[on the Interrupt Slack](https://interrupt.memfault.com/slack).
 
 ## Articles & Learning
 

@@ -308,7 +308,7 @@ Release versioning is one of those things that is only really thought about afte
 
 By adhering to versioning standards and by including a Git SHA and build ID, many issues can be avoided and your developers can stop wasting time tracking down various builds and symbol files.
 
-If you have strong thoughts on how firmware releases should be versioned, I'd love to hear them [on the Interrupt Slack](https://interrupt-slack.herokuapp.com/)!
+If you have strong thoughts on how firmware releases should be versioned, I'd love to hear them [on the Interrupt Slack](https://interrupt.memfault.com/slack)!
 
 <!-- Interrupt Keep START -->
 {% include newsletter.html %}
