@@ -1,5 +1,8 @@
 <p align="center">
-  <img width="300" src="https://user-images.githubusercontent.com/1041679/117912668-bf573700-b294-11eb-9e3f-9cb521b750dc.png"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/interrupt-wordmark-on-dark.png">
+    <img width="300" alt="Interrupt" src="img/interrupt-wordmark.png">
+  </picture>
 </p>
 
 Interrupt is a community for embedded software makers and professionals alike.
@@ -14,11 +17,9 @@ Interrupt welcomes submissions on embedded software topics.
 Prior to getting in touch, you should get yourself acquainted with our
 [Code of Conduct](https://interrupt.memfault.com/code-of-conduct).
 
-To submit your content, either email us at interrupt@memfault.com, or open a
-pull request!
-
-See [Contributing](https://interrupt.memfault.com/contributing) for more
-information.
+To submit your content, use the form on our
+[Contributing](https://interrupt.memfault.com/contributing) page, or open a pull
+request!
 
 ## Running
 
@@ -99,4 +100,7 @@ Interrupt is based on the Emerald theme by
 
 ---
 
-Interrupt is sponsored and edited by [Memfault](https://memfault.com).
+Interrupt is sponsored and edited by
+[Nordic Semiconductor](https://www.nordicsemi.com/). The Memfault team that
+started Interrupt is now part of the
+[nRF Cloud](https://nrfcloud.nordicsemi.com/) team at Nordic Semiconductor.

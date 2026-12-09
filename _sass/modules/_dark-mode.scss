@@ -136,11 +136,9 @@
     color: rgba(#e0e0ea, 0.7) !important;
   }
 
-  // Memfault logo — has a transparent bg, looks invisible on dark
-  .mf-icon {
-    background-color: white;
-    border-radius: 4px;
-    padding: 2px;
+  // Logos with a dark-mode variant (_includes/themed-img.html)
+  .theme-light-only {
+    display: none !important;
   }
 
   // SVG diagrams commonly have dark text on transparent backgrounds, which
@@ -163,6 +161,17 @@
 // Explicit dark mode (saved preference).
 html[data-theme="dark"] {
   @include dark-theme;
+}
+
+// Hide dark-mode logo variants whenever the light theme is active: an
+// explicit light choice, or no choice with a light system preference.
+html[data-theme="light"] .theme-dark-only {
+  display: none !important;
+}
+@media not all and (prefers-color-scheme: dark) {
+  html:not([data-theme]) .theme-dark-only {
+    display: none !important;
+  }
 }
 
 // Theme toggle button — lives in the nav sidebar footer

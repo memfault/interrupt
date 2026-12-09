@@ -1,0 +1,10 @@
+{% comment %}
+  An image with separate light-mode and dark-mode files. Both are output and
+  CSS shows the one matching the site theme (see _sass/modules/_dark-mode.scss).
+
+  Params:
+    light  - file under /img for light mode, e.g. nordic-semi.svg
+    dark   - file under /img for dark mode, e.g. nordic-semi-on-dark.svg
+    alt    - alt text
+    class  - optional extra classes for both images
+{% endcomment %}<img class="{{ include.class }} theme-light-only" src="{{ '/img/' | append: include.light | relative_url }}" alt="{{ include.alt }}" /><img class="{{ include.class }} theme-dark-only" src="{{ '/img/' | append: include.dark | relative_url }}" alt="{{ include.alt }}" />

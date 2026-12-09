@@ -190,7 +190,7 @@ html, body {
     font-family: 'CircularStd', sans-serif; //Emerald logo font
     font-weight: 700;
   }
-  #logo {
+  .logo {
   	max-height: 66px;
     margin-top: 6px;
     margin-bottom: 6px;
@@ -654,7 +654,7 @@ footer {
   transition: all 0.15s ease-in-out;
 }
 
-.memfault-info-wrapper {
+.sidebar-info-wrapper {
   > h3 {
     font-size: 24px;
     color: $dark-grey;
@@ -668,7 +668,7 @@ footer {
     line-height: 1.4;
   }
 
-  .mf-icon {
+  .nrf-icon {
     margin-bottom: 0;
     margin-left: 0;
     margin-right: auto;
@@ -710,7 +710,7 @@ footer {
     line-height: 3rem;
   }
 
-  #logo {
+  .logo {
     width: 150px;
     height: 150px;
     display: block;
@@ -817,4 +817,10 @@ footer {
  color: white;
  position: relative;
  font-weight: 100;
+}
+
+.home-container .home-about-logo {
+  display: block;
+  max-width: 280px;
+  margin: 0 auto 10px;
 }
