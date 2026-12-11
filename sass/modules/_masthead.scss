@@ -843,6 +843,47 @@ ul.home-popular__list {
   }
 }
 
+/* Search page: our own box, Google's results rendered inline below it */
+
+.search-page {
+  h1 {
+    font-family: 'CircularStd', sans-serif;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+}
+
+.search-page__form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+
+  input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid $border-strong;
+    border-radius: 0;
+    font-size: 17px;
+    font-family: inherit;
+    color: $text-color;
+    background-color: $background-color;
+    -webkit-appearance: none;
+
+    &:focus {
+      outline: 2px solid $nordic-blue;
+      outline-offset: 1px;
+    }
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
 /* Non-home pages keep the reading column; give it room under the new header. */
 
 #container {

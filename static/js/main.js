@@ -110,6 +110,16 @@ function notificationBannerClose() {
 
 darkModeSetup();
 
+// Fill search boxes with the current query (?q=) so it stays visible on the
+// search results page.
+(function fillSearchInputs() {
+  var q = new URLSearchParams(window.location.search).get("q");
+  if (!q) return;
+  document.querySelectorAll('input[name="q"]').forEach(function (input) {
+    input.value = q;
+  });
+})();
+
 // Show the header's bottom rule only once the page has scrolled.
 (function headerScrollRule() {
   var header = document.querySelector(".site-header");

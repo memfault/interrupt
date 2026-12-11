@@ -3,12 +3,8 @@
 {% block main %}
 {% set blog = get_section(path="blog/_index.md") %}
 {% set posts = blog.pages %}
-{% set_global featured = "" %}
-{% for p in posts %}
-  {% if not featured and not p.taxonomies.tags is containing("roundup") %}
-    {% set_global featured = p %}
-  {% endif %}
-{% endfor %}
+{# The newest post, roundups included #}
+{% set featured = posts | first %}
 {% set authors = load_data(path="data/authors.yml") %}
 
 <main class="home">

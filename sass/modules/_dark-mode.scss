@@ -176,7 +176,8 @@ $dm-link-hover: #C3EDF4;
     color: $dm-link;
   }
 
-  .site-search input {
+  .site-search input,
+  .search-page__form input {
     background-color: $dm-surface;
     color: $dm-text;
     border-color: rgba($dm-text, 0.35);
