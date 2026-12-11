@@ -209,8 +209,29 @@ $dm-link-hover: #C3EDF4;
   }
 
   .home-featured,
-  .home-tag {
+  .home-tag,
+  .topics__roundups {
     background-color: $dm-surface;
+  }
+
+  .topics__roundups,
+  .topics__roundups:hover,
+  .topics__tile,
+  .topics__tile:hover,
+  .topics__item {
+    color: $dm-text;
+  }
+
+  .topics__roundups-count,
+  .topics__tile-name,
+  .topics__group-letter,
+  .topics__item:hover {
+    color: $dm-link;
+  }
+
+  .topics__tile,
+  .topics__az {
+    border-color: rgba($dm-text, 0.18);
   }
 
   .home-featured .home-tag {

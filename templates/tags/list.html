@@ -1,26 +1,74 @@
 {% extends "base.html" %}
 
 {% block seo %}
-  {{ macros::seo(title="Tags | " ~ config.title, description=config.description, permalink=current_url, image=config.extra.logo, kind="website") }}
+  {{ macros::seo(title="Topics | " ~ config.title, description="Browse Interrupt articles by topic.", permalink=current_url, image=config.extra.logo, kind="website") }}
 {% endblock seo %}
 
-{% block content %}
-<article id="page">
-  <div class="tags-expo">
-    <div class="tags-expo-list">
-      {% for term in terms %}<a href="#{{ term.slug }}" class="post-tag">{{ term.name }}</a>{% endfor %}
+{% block main %}
+{% set blog = get_section(path="blog/_index.md") %}
+{% set by_count = terms | sort(attribute="page_count") | reverse %}
+{% set roundup = get_taxonomy_term(kind="tags", term="roundup", required=false) %}
+
+{# First letters, in order, for the A–Z index #}
+{% set_global letters = [] %}
+{% for term in terms %}
+  {% set letter = term.name | truncate(length=1, end="") | upper %}
+  {% if not letters is containing(letter) %}{% set_global letters = letters | concat(with=letter) %}{% endif %}
+{% endfor %}
+
+<main class="topics">
+  <div class="topics__intro">
+    <div class="topics__heading">
+      <h1>Topics</h1>
+      <p>{{ terms | length }} topics across {{ blog.pages | length }} articles.</p>
     </div>
-    <hr/>
-    <div class="tags-expo-section">
-      {% for term in terms %}
-      <h2 id="{{ term.slug }}"><a href="{{ term.permalink }}">{{ term.name }}</a></h2>
-      <ul class="tags-expo-posts">
-        {% for p in term.pages %}
-        <a class="post-title" href="{{ p.permalink }}"><li>{{ p.title }} <small class="post-date">{{ p.date | date(format="%d %b %Y") }}</small></li></a>
-        {% endfor %}
-      </ul>
+    {% if roundup %}
+    <a class="topics__roundups" href="{{ roundup.permalink }}">
+      <span class="eyebrow">Roundups</span>
+      <span class="topics__roundups-count">{{ roundup.page_count }} monthly reading lists ↗</span>
+      <span class="topics__latest">Latest: {{ roundup.pages | first | get(key="title") }}</span>
+    </a>
+    {% endif %}
+  </div>
+
+  <section class="topics__section">
+    <h2>Most written about</h2>
+    <div class="topics__popular">
+      {% set_global shown = 0 %}
+      {% for term in by_count %}
+        {% if shown < 8 and term.name != "roundup" %}
+        <a class="topics__tile" href="{{ term.permalink }}">
+          <span class="topics__tile-head">
+            <span class="topics__tile-name">{{ term.name }}</span>
+            <span class="topics__count">{{ term.page_count }}</span>
+          </span>
+          <span class="topics__latest">Latest: {{ term.pages | first | get(key="title") }}</span>
+        </a>
+        {% set_global shown = shown + 1 %}
+        {% endif %}
       {% endfor %}
     </div>
-  </div>
-</article>
-{% endblock content %}
+  </section>
+
+  <section class="topics__section">
+    <div class="topics__az-head">
+      <h2>All topics</h2>
+      <nav class="topics__letters" aria-label="Jump to letter">
+        {% for letter in letters %}<a href="#letter-{{ letter | lower }}">{{ letter }}</a>{% endfor %}
+      </nav>
+    </div>
+    <div class="topics__az">
+      {% for letter in letters %}
+      <div class="topics__group" id="letter-{{ letter | lower }}">
+        <div class="topics__group-letter">{{ letter }}</div>
+        {% for term in terms %}
+          {% if term.name | truncate(length=1, end="") | upper == letter %}
+          <a class="topics__item" href="{{ term.permalink }}"><span>{{ term.name }}</span><span class="topics__count">{{ term.page_count }}</span></a>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock main %}
