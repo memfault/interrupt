@@ -110,4 +110,15 @@ function notificationBannerClose() {
 
 darkModeSetup();
 
+// Show the header's bottom rule only once the page has scrolled.
+(function headerScrollRule() {
+  var header = document.querySelector(".site-header");
+  if (!header) return;
+  function update() {
+    header.classList.toggle("is-scrolled", window.scrollY > 0);
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+})();
+
 window.addEventListener("load", checkAndDisplayBanner);

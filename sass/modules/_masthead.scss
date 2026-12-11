@@ -103,9 +103,27 @@ $border-default: $nordic-grey-light;
 
 /* Header */
 
+// Keep #anchor targets (TOC links, heading anchors) clear of the sticky header.
+[id] {
+  scroll-margin-top: 88px;
+
+  @media (max-width: 1000px) {
+    scroll-margin-top: 124px;
+  }
+}
+
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background-color: $background-color;
-  border-bottom: 1px solid $border-default;
+  // Full-width rule, shown only once the page scrolls (js/main.js adds .is-scrolled)
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease;
+
+  &.is-scrolled {
+    border-bottom-color: $border-default;
+  }
 }
 
 .site-header__inner {
@@ -229,7 +247,6 @@ $border-default: $nordic-grey-light;
     gap: 22px;
     overflow-x: auto;
     white-space: nowrap;
-    border-top: 1px solid $border-default;
     scrollbar-width: none;
 
     a {
@@ -415,7 +432,7 @@ $border-default: $nordic-grey-light;
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 8px 0;
+  padding: 20px 0;
 
   .eyebrow {
     flex: none;
@@ -476,8 +493,13 @@ $border-default: $nordic-grey-light;
 }
 
 .home-recent {
-  padding-top: 48px;
+  // Balances the space above and below the topic row (hero padding + 20px)
+  padding-top: 51px;
   padding-bottom: 24px;
+
+  @media (max-width: 640px) {
+    padding-top: 27px;
+  }
 }
 
 .home-section__title {

@@ -148,6 +148,9 @@ $dm-link-hover: #C3EDF4;
   // Masthead header, home page and footer
   .site-header {
     background-color: $dm-bg;
+  }
+
+  .site-header.is-scrolled {
     border-bottom-color: rgba($dm-text, 0.18);
   }
 
@@ -171,10 +174,6 @@ $dm-link-hover: #C3EDF4;
   .home-list__title:hover,
   .home-featured:hover .home-featured__title {
     color: $dm-link;
-  }
-
-  .site-nav {
-    border-top-color: rgba($dm-text, 0.18);
   }
 
   .site-search input {
