@@ -304,7 +304,7 @@ $dm-link-hover: #C3EDF4;
     }
   }
 
-  // Logos with a dark-mode variant (_includes/themed-img.html)
+  // Logos with a dark-mode variant (.theme-light-only / .theme-dark-only pairs)
   .theme-light-only {
     display: none !important;
   }

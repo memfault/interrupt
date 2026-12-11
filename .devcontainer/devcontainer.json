@@ -1,8 +1,6 @@
 {
     "name": "Interrupt",
-    "build": {
-        "dockerfile": "../Dockerfile"
-    },
+    "image": "mcr.microsoft.com/devcontainers/base:bookworm",
     "customizations": {
         "vscode": {
             "extensions": [
@@ -11,10 +9,12 @@
             ]
         }
     },
-    "postAttachCommand": "./entrypoint.sh",
-    "forwardPorts": [4000],
+    // Install the Zola version the production build pins (cloudflare_build.sh)
+    "postCreateCommand": "curl -sSfL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | sudo tar -xz -C /usr/local/bin",
+    "postAttachCommand": "zola serve --drafts --interface 0.0.0.0 --port 1111 --base-url localhost",
+    "forwardPorts": [1111],
     "portsAttributes": {
-        "4000": {
+        "1111": {
             "label": "Interrupt",
             "onAutoForward": "openBrowser"
         }

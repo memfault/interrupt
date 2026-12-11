@@ -45,8 +45,9 @@ including links to headings in other posts.
 
 ### Layout
 
-- `content/blog/`: posts, named `YYYY-MM-DD-slug.md`. Drafts have
-  `draft: true` and no date prefix. Start from `post-templates/`.
+- `content/blog/`: posts, named `YYYY-MM-DD-slug.md`. Drafts have no date
+  prefix, and carry `draft: true` and a `date:` (the expected publish date) in
+  their front matter. Start from `post-templates/`.
 - `data/authors.yml`: author bios, keyed by the name used in a post's
   `taxonomies.authors`.
 - `templates/`: page templates ([Tera](https://keats.github.io/tera/docs/)).

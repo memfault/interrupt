@@ -97,15 +97,15 @@ extend-ignore-re = [
 # list of files to exclude
 extend-exclude = [
     "example/",
-    "misc/",
+    "static/misc/",
     # Non-prose directories: images, stylesheets, structured data
-    "img/",
-    "_sass/",
-    "_data/",
+    "static/img/",
+    "sass/",
+    "data/",
     # Heavy use of OpenThread API prefix (ot/OT) throughout
-    "_posts/2026-03-24-matter-internet-connectivity.md",
+    "content/blog/2026-03-24-matter-internet-connectivity.md",
     # AddressInterceptor (ADIN) LLVM pass — adin/ADIN pervades the whole post
-    "_posts/2023-10-11-mcu-peripheral-forwarding.md",
+    "content/blog/2023-10-11-mcu-peripheral-forwarding.md",
     # LTE User Equipment (UE) acronym used throughout
-    "_posts/2023-12-13-lte-and-iot.md",
+    "content/blog/2023-12-13-lte-and-iot.md",
 ]
