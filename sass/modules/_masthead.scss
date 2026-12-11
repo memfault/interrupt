@@ -688,18 +688,19 @@ ul.home-popular__list {
 /* Footer */
 
 .site-footer {
-  background-color: $nordic-grey-dark;
-  color: #ffffff;
+  background-color: $background-color;
+  color: $text-color;
+  border-top: 1px solid $border-default;
   font-size: 15px;
   line-height: 1.6;
 
   a {
-    color: #ffffff;
+    color: $text-color;
     font-weight: 400;
 
     &:hover,
     &:focus {
-      color: $nordic-sky;
+      color: $nordic-lake;
     }
   }
 }
@@ -747,7 +748,7 @@ ul.home-popular__list {
   gap: 10px;
 
   .eyebrow {
-    color: $nordic-sky;
+    color: $nordic-blueslate;
   }
 }
 
@@ -755,7 +756,7 @@ ul.home-popular__list {
   max-width: $masthead-max;
   margin: 0 auto;
   padding: 20px $masthead-gutter 32px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 1px solid $border-default;
   font-size: 14px;
 
   @media (max-width: 640px) {

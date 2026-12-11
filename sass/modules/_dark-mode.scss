@@ -236,7 +236,17 @@ $dm-link-hover: #C3EDF4;
   }
 
   .site-footer {
-    border-top: 1px solid rgba($dm-text, 0.18);
+    background-color: $dm-bg;
+    color: $dm-text;
+    border-top-color: rgba($dm-text, 0.18);
+  }
+
+  .site-footer__legal {
+    border-top-color: rgba($dm-text, 0.18);
+  }
+
+  .site-footer__col .eyebrow {
+    color: $dm-link;
   }
 
   .site-footer a {
