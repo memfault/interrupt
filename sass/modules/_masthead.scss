@@ -865,6 +865,12 @@ ul.home-popular__list {
   gap: 12px;
   margin-bottom: 32px;
 
+  // The header has a full search box on wide screens; below 1000px it is only
+  // an icon linking here, so this box stays for phones and tablets.
+  @media (min-width: 1001px) {
+    display: none;
+  }
+
   input {
     flex: 1 1 auto;
     min-width: 0;
