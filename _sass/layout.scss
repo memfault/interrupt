@@ -334,7 +334,7 @@ footer {
     font-weight: 500;
     &:hover,
     &:focus {
-      color: color.adjust($chrome-text, $lightness: -10%);
+      color: color.adjust($chrome-text, $lightness: 20%);
     }
   }
 }

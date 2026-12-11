@@ -21,9 +21,10 @@ $nordic-grey-dark: #333F48;
 
 $main-color: $nordic-blueslate;
 
-// Nav sidebar and footer: Nordic Blue with Dark Grey text (white on this blue is only ~3:1)
+// Nav sidebar and footer: Nordic Blue with black text (black is a brand neutral).
+// Contrast is ~7:1; white would be ~3:1 and Dark Grey ~3.6:1, both short of AA.
 $chrome-color: $nordic-blue;
-$chrome-text: $nordic-grey-dark;
+$chrome-text: #000000;
 $background-color: #FDFDFD;
 $text-color: $nordic-grey-dark;
 

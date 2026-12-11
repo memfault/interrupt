@@ -6,6 +6,7 @@ $dm-surface: color.adjust($dm-bg, $lightness: 5%);
 $dm-text: #D9E1E2;                   // Nordic Grey Light
 $dm-link: #6AD1E3;                   // Nordic Sky
 $dm-link-hover: #C3EDF4;
+$dm-chrome-text: #000000;            // text on the Nordic Blue nav and footer
 
 // Dark mode styles.
 // Applied when data-theme="dark" is set on <html>, or when the user's
@@ -150,12 +151,12 @@ $dm-link-hover: #C3EDF4;
     color: $dm-text;
   }
 
-  // Nav sidebar and footer keep Nordic Blue with Dark Grey text in dark mode
+  // Nav sidebar and footer keep Nordic Blue with black text in dark mode
   footer a {
-    color: $dm-bg;
+    color: $dm-chrome-text;
     &:hover,
     &:focus {
-      color: color.adjust($dm-bg, $lightness: -10%);
+      color: color.adjust($dm-chrome-text, $lightness: 20%);
     }
   }
 
@@ -230,13 +231,13 @@ html[data-theme="light"] .theme-dark-only {
   background: none;
   border: none;
   cursor: pointer;
-  color: rgba($dm-bg, 0.85);
+  color: rgba($dm-chrome-text, 0.85);
   font-size: 0.95em;
   padding: 4px 0;
   margin: 0 auto;
 
   &:hover {
-    color: $dm-bg;
+    color: $dm-chrome-text;
   }
 
   i {
