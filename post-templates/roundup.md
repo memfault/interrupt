@@ -4,6 +4,7 @@ description:
   Here are the articles, videos, and tools we've been excited about in [month
 ] xxxx.
 draft: true
+date: 2026-01-01
 taxonomies:
   tags: [roundup]
   authors: [gminn]

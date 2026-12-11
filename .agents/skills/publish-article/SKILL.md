@@ -9,9 +9,10 @@ description:
 
 # Publish an article
 
-Takes one draft from `content/blog/` (a file with `draft: true` and no date
-prefix), audits it against the publishing checklist, proposes fixes, and renames
-it to `content/blog/YYYY-MM-DD-<slug>.md` with `draft: true` removed. The user is the gatekeeper: every
+Takes one draft from `content/blog/` (a file with `draft: true`, a `date:` and
+no date prefix), audits it against the publishing checklist, proposes fixes, and
+renames it to `content/blog/YYYY-MM-DD-<slug>.md` with `draft:` and `date:`
+removed from its front matter. The user is the gatekeeper: every
 file change (edits, rename, move) is shown as a proposal first and applied only
 after the user approves it.
 
@@ -46,8 +47,8 @@ in the report.
 
 5. **Apply.** Move the file with
    `git mv content/blog/<draft>.md content/blog/YYYY-MM-DD-<slug>.md`, remove
-   `draft: true` from its front matter, then apply the approved changes and only
-   those. If the user rejected the move itself, stop
+   `draft:` and `date:` from its front matter, then apply the approved changes and
+   only those. If the user rejected the move itself, stop
    here and report.
 
 6. **Verify.** Run `yarn prettier --write --prose-wrap=always <post>` and
@@ -92,7 +93,7 @@ source path in `static/_redirects`.
 ### Markdown file name
 
 `content/blog/YYYY-MM-DD-<slug>.md`, date and slug as settled in step 2, with
-no `draft: true` left in the front matter.
+no `draft:` or `date:` left in the front matter.
 
 ### Title optimized for SEO
 

@@ -3,11 +3,13 @@
 # patterns.
 #
 # Submit a post as a draft: copy this file to content/blog/my-post.md and keep
-# `draft: true`. `zola serve --drafts` shows it locally. On the publish date it
-# is renamed to content/blog/YYYY-MM-DD-my-post.md and `draft: true` is removed.
+# `draft: true` and a `date:` (the expected publish date; Zola skips drafts
+# without one). `zola serve --drafts` shows it locally. On the publish date it is
+# renamed to content/blog/YYYY-MM-DD-my-post.md and `draft:`/`date:` are removed.
 title: Post Title
 description: Post Description (~140 words, used for discoverability and SEO)
 draft: true
+date: 2026-01-01
 taxonomies:
   tags: [example-tag]
   authors: [tyler]

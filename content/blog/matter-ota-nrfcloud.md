@@ -2,6 +2,8 @@
 title: OTA Firmware Updates for Matter Devices via nRF Cloud
 description: Matter devices need firmware updates, but the standard DCL-based approach offers limited control and slow iteration. This post walks through implementing direct OTA updates using CoAP block transfers over DTLS, with nRF Cloud as the OTA backend.
 draft: true
+# Expected publish date; drafts need one to show up in preview builds
+date: 2026-12-11
 taxonomies:
   tags:
   - matter

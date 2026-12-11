@@ -2,12 +2,12 @@
 {% macro seo(title, description, permalink, image, kind, date="", author_name="", page="") %}
   <title>{{ title }}</title>
   <meta name="description" content="{% if description %}{{ description | striptags | trim }}{% elif page %}{{ self::excerpt_text(page=page) | trim }}{% endif %}">
-  <link rel="canonical" href="{{ permalink }}">
+  <link rel="canonical" href="{{ permalink | safe }}">
   <meta name="google-site-verification" content="{{ config.extra.google_site_verification }}">
   <meta property="og:site_name" content="{{ config.title }}">
   <meta property="og:title" content="{{ title }}">
   <meta property="og:description" content="{% if description %}{{ description | striptags | trim }}{% elif page %}{{ self::excerpt_text(page=page) | trim }}{% endif %}">
-  <meta property="og:url" content="{{ permalink }}">
+  <meta property="og:url" content="{{ permalink | safe }}">
   <meta property="og:type" content="{{ kind }}">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="{{ get_url(path=image) }}">
@@ -21,7 +21,7 @@
     "@type": "{% if kind == 'article' %}BlogPosting{% else %}WebSite{% endif %}",
     "headline": {{ title | json_encode() | safe }},
     {% if description %}"description": {{ description | striptags | trim | json_encode() | safe }},{% endif %}
-    "url": "{{ permalink }}",
+    "url": "{{ permalink | safe }}",
     "image": "{{ get_url(path=image) }}",
     {% if date %}"datePublished": "{{ date | date(format='%Y-%m-%dT%H:%M:%S%:z') }}",{% endif %}
     {% if author_name %}"author": { "@type": "Person", "name": {{ author_name | json_encode() | safe }} },{% endif %}
@@ -42,7 +42,8 @@
 
 {% macro author_name(page, authors) %}{% if page.taxonomies.authors %}{% set key = page.taxonomies.authors | first %}{% if authors[key] %}{{ authors[key].name }}{% endif %}{% endif %}{% endmacro author_name %}
 
-{% macro post_date(date) %}<time datetime="{{ date | date(format='%Y-%m-%d') }}">{{ date | date(format="%d %b %Y") }}</time>{% endmacro post_date %}
+{# Drafts have no date until they are published #}
+{% macro post_date(date) %}{% if date %}<time datetime="{{ date | date(format='%Y-%m-%d') }}">{{ date | date(format="%d %b %Y") }}</time>{% else %}Draft{% endif %}{% endmacro post_date %}
 
 {# One row of an article list (home page, blog index, tag and author pages). #}
 {% macro post_row(page, authors) %}

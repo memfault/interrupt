@@ -28,7 +28,8 @@ open a pull request on [Github](https://github.com/memfault/interrupt).
 This blog is built with [Zola](https://www.getzola.org/), and posts are written
 in [Markdown](https://www.markdownguide.org/cheat-sheet). Posts live in
 `content/blog/`, named `YYYY-MM-DD-your-post-title.md`. Start from
-`post-templates/post.md`.
+`post-templates/post.md`. A draft has no date in its file name, but needs
+`draft: true` and a `date:` in its front matter.
 
 A few things to note:
 
