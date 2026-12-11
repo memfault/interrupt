@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block seo %}
+  <title>404 - Page not found | {{ config.title }}</title>
+  <meta name="robots" content="noindex">
+{% endblock seo %}
+
+{% block content %}
+<article id="page">
+  <h2>404 - Page not found</h2>
+  <p>Sorry, we couldn’t find the requested URL. You can try again by going <a href="{{ get_url(path='/') }}">back to the homepage</a>.</p>
+</article>
+{% endblock content %}

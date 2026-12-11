@@ -1,0 +1,1112 @@
+@use "sass:math";
+@use "../variables" as *;
+
+// Masthead redesign: a persistent top header, the home page and the footer.
+// Square corners and the 30° diagonal corner cut follow the Nordic brand
+// guidelines. Dark-mode overrides live in modules/_dark-mode.scss.
+
+$masthead-max: 1200px;
+$masthead-gutter: 32px;
+$surface: #EEF1F2;
+$border-strong: $nordic-grey-middle;
+$border-default: $nordic-grey-light;
+
+// 30° diagonal cut on the bottom-right corner: rise = run × tan(30°).
+@mixin diagonal-cut($run) {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - #{math.round($run * 0.577)}), calc(100% - #{$run}) 100%, 0 100%);
+}
+
+@mixin eyebrow {
+  font-family: 'CircularStd', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.eyebrow {
+  @include eyebrow;
+}
+
+/* Buttons */
+
+.site-button {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  font-family: 'CircularStd', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid transparent;
+
+  &--large {
+    height: 48px;
+    padding: 0 24px;
+    font-size: 16px;
+  }
+
+  &--primary {
+    background-color: $nordic-blueslate;
+    color: #ffffff;
+
+    &:hover,
+    &:focus {
+      background-color: $nordic-lake;
+      color: #ffffff;
+    }
+  }
+
+  &--outline {
+    border-color: $nordic-blueslate;
+    color: $nordic-blueslate;
+
+    &:hover,
+    &:focus {
+      border-color: $nordic-lake;
+      color: $nordic-lake;
+    }
+  }
+}
+
+.site-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid $border-strong;
+  background: none;
+  color: $text-color;
+  cursor: pointer;
+  font-size: 16px;
+
+  &:hover,
+  &:focus {
+    color: $nordic-lake;
+    border-color: $nordic-lake;
+  }
+}
+
+/* Header */
+
+// Keep #anchor targets (TOC links, heading anchors) clear of the sticky header.
+[id] {
+  scroll-margin-top: 88px;
+
+  @media (max-width: 1000px) {
+    scroll-margin-top: 124px;
+  }
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: $background-color;
+  // Full-width rule, shown only once the page scrolls (js/main.js adds .is-scrolled)
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease;
+
+  &.is-scrolled {
+    border-bottom-color: $border-default;
+  }
+}
+
+.site-header__inner {
+  max-width: $masthead-max;
+  margin: 0 auto;
+  padding: 0 $masthead-gutter;
+  min-height: 72px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: $text-color;
+
+  &:hover,
+  &:focus {
+    color: $text-color;
+  }
+}
+
+.site-brand__logo {
+  // Matches the footprint of the 42px dark-mode mark
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border-radius: 0;
+}
+
+// Dark mode drops the circle; the bare mark is cropped, so give it its own size
+.site-brand__logo--dark {
+  width: 42px;
+  height: 28px;
+}
+
+.site-brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  font-family: 'CircularStd', sans-serif;
+}
+
+.site-brand__name {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.site-brand__by {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  font-family: 'CircularStd', sans-serif;
+  font-size: 16px;
+
+  a {
+    color: $text-color;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+
+    &:hover,
+    &:focus {
+      color: $nordic-lake;
+    }
+
+    &[aria-current="page"] {
+      border-bottom-color: $nordic-blue;
+    }
+  }
+}
+
+.site-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-search input {
+  width: 220px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid $border-strong;
+  border-radius: 0;
+  font-size: 15px;
+  font-family: inherit;
+  color: $text-color;
+  background-color: $background-color;
+  -webkit-appearance: none;
+
+  &::placeholder {
+    color: #5c6b76;
+  }
+
+  &:focus {
+    outline: 2px solid $nordic-blue;
+    outline-offset: 1px;
+  }
+}
+
+.site-search-link {
+  display: none;
+}
+
+// Tablet and phone: the nav drops to its own row and scrolls sideways, and
+// the search box becomes an icon that opens the search page.
+@media (max-width: 1000px) {
+  .site-header__inner {
+    padding: 0 16px;
+    gap: 0 12px;
+    min-height: 64px;
+  }
+
+  .site-nav {
+    order: 3;
+    width: calc(100% + 32px);
+    margin: 0 -16px;
+    padding: 0 16px;
+    flex-wrap: nowrap;
+    gap: 22px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+
+    a {
+      padding: 12px 0;
+    }
+  }
+
+  .site-search {
+    display: none;
+  }
+
+  .site-search-link {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-brand__by {
+    display: none;
+  }
+
+  .site-brand {
+    gap: 10px;
+  }
+
+  .site-brand__name {
+    font-size: 20px;
+  }
+
+  .site-actions {
+    gap: 6px;
+  }
+
+  .site-icon-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .site-brand__logo:not(.site-brand__logo--dark) {
+    width: 40px;
+    height: 40px;
+  }
+
+  .site-actions .site-button {
+    height: 40px;
+    padding: 0 12px;
+  }
+}
+
+/* Home page */
+
+.home {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.home-hero,
+.home-section,
+.newsletter-band {
+  max-width: $masthead-max;
+  margin: 0 auto;
+  padding-left: $masthead-gutter;
+  padding-right: $masthead-gutter;
+
+  @media (max-width: 640px) {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+.home-hero {
+  padding-top: 80px;
+  padding-bottom: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: stretch;
+
+  @media (max-width: 640px) {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    gap: 32px;
+  }
+}
+
+.home-hero__intro {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  h1 {
+    font-family: 'CircularStd', sans-serif;
+    font-size: 60px;
+    line-height: 1.08;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+
+    @media (max-width: 640px) {
+      font-size: 40px;
+    }
+  }
+}
+
+.home-hero__lede {
+  max-width: 600px;
+  font-size: 19px;
+}
+
+.home-hero__origin {
+  max-width: 600px;
+  font-size: 16px;
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.home-featured {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 36px 36px 64px;
+  background-color: $surface;
+  color: $text-color;
+  font-weight: 400;
+  @include diagonal-cut(120px);
+
+  &:hover,
+  &:focus {
+    color: $text-color;
+
+    .home-featured__title {
+      color: $nordic-lake;
+    }
+  }
+
+  @media (max-width: 640px) {
+    padding: 24px 24px 56px;
+  }
+}
+
+.home-featured__title {
+  font-family: 'CircularStd', sans-serif;
+  font-size: 32px;
+  line-height: 1.15;
+  color: $nordic-blueslate;
+  text-wrap: balance;
+}
+
+.home-featured__meta {
+  font-size: 15px;
+}
+
+.home-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home-tag {
+  padding: 2px 8px;
+  background-color: $surface;
+  color: $text-color;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+
+  .home-featured & {
+    background-color: $background-color;
+  }
+
+  @at-root a#{&}:hover,
+  a#{&}:focus {
+    color: $nordic-lake;
+  }
+}
+
+.home-topics {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 0;
+
+  .eyebrow {
+    flex: none;
+  }
+}
+
+// Exactly one row of chips; the rest wrap onto a clipped second row.
+.home-topics__list {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  height: 36px;
+  overflow: hidden;
+}
+
+.home-topics__more {
+  flex: none;
+  font-family: 'CircularStd', sans-serif;
+  font-size: 15px;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus {
+    color: $nordic-lake;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-topics .eyebrow {
+    display: none;
+  }
+}
+
+.home-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid $border-strong;
+  color: $text-color;
+  font-family: 'CircularStd', sans-serif;
+  font-size: 15px;
+
+  &:hover,
+  &:focus {
+    color: $nordic-lake;
+    border-color: $nordic-lake;
+  }
+}
+
+.home-topic__count {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.home-recent {
+  // Balances the space above and below the topic row (hero padding + 20px)
+  padding-top: 51px;
+  padding-bottom: 24px;
+
+  @media (max-width: 640px) {
+    padding-top: 27px;
+  }
+}
+
+.home-section__title {
+  font-family: 'CircularStd', sans-serif;
+  font-size: 36px;
+  line-height: 1.3;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+ul.home-list,
+ul.home-popular__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin-left: 0;
+  }
+}
+
+.home-list__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 48px;
+  padding: 28px 0;
+  border-bottom: 1px solid $border-default;
+}
+
+.home-list__date {
+  flex: 0 0 140px;
+  padding-top: 6px;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 14px;
+}
+
+.home-list__body {
+  flex: 1 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-list__title {
+  font-family: 'CircularStd', sans-serif;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 400;
+
+  &:hover,
+  &:focus {
+    color: $nordic-lake;
+  }
+}
+
+.home-list__excerpt {
+  max-width: 720px;
+}
+
+.home-list__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 15px;
+}
+
+.home-list__author {
+  color: $text-color;
+}
+
+.home-more {
+  display: inline-block;
+  margin-top: 28px;
+  font-size: 17px;
+  border-bottom: 1px solid currentColor;
+}
+
+.home-popular {
+  padding-top: 48px;
+}
+
+ul.home-popular__list {
+  columns: 2 320px;
+  column-gap: 48px;
+
+  li {
+    break-inside: avoid;
+    padding: 12px 0;
+    border-bottom: 1px solid $border-default;
+  }
+
+  a {
+    font-weight: 400;
+  }
+}
+
+/* Newsletter band (home page and below each post) */
+
+.newsletter-band {
+  padding-top: 56px;
+  padding-bottom: 80px;
+
+  #container & {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.newsletter-band__panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px 64px;
+  padding: 56px 56px 72px;
+  background-color: $nordic-blueslate;
+  color: #ffffff;
+  @include diagonal-cut(160px);
+
+  @media (max-width: 640px) {
+    padding: 32px 24px 72px;
+  }
+
+  .eyebrow {
+    color: $nordic-sky;
+  }
+
+  h2 {
+    font-family: 'CircularStd', sans-serif;
+    font-size: 40px;
+    line-height: 1.15;
+    font-weight: 400;
+    margin: 4px 0 12px;
+    color: #ffffff;
+
+    @media (max-width: 640px) {
+      font-size: 30px;
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.newsletter-band__panel .newsletter-band__recaptcha {
+  margin: 24px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(#ffffff, 0.85);
+
+  a {
+    color: #ffffff;
+    font-weight: 400;
+    text-decoration: underline;
+  }
+}
+
+.newsletter-band__copy {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.newsletter-band__form {
+  flex: 1 1 360px;
+  min-width: 0;
+
+  // HubSpot renders its own form markup; restyle it for the dark panel.
+  .hbspt-form {
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .hs_email {
+      flex: 1 1 220px;
+    }
+
+    label {
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    .hs-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 0;
+      font-size: 16px;
+      color: $text-color;
+      background-color: #ffffff;
+    }
+
+    .hs-error-msgs {
+      margin: 6px 0 0;
+      list-style: none;
+
+      li {
+        margin-left: 0;
+      }
+
+      label {
+        color: $nordic-sky;
+      }
+    }
+
+    .hs-richtext,
+    .legal-consent-container {
+      flex-basis: 100%;
+      font-size: 13px;
+      color: #ffffff;
+
+      a {
+        color: #ffffff;
+      }
+    }
+
+    .actions {
+      margin: 0;
+    }
+
+    // Invisible reCAPTCHA only challenges on submit. Keep it in the page so the
+    // check still runs, but out of the layout so the button takes its place.
+    form {
+      position: relative;
+    }
+
+    // The email field keeps its own full-width row, as before.
+    .hs_email {
+      flex-basis: 100%;
+    }
+
+    .hs_recaptcha {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      visibility: hidden;
+    }
+
+    .hs-button {
+      height: 48px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 0;
+      background-color: #ffffff;
+      color: $nordic-blueslate;
+      font-family: 'CircularStd', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+
+      &:hover,
+      &:focus {
+        background-color: $nordic-sky;
+      }
+    }
+  }
+}
+
+/* Footer */
+
+.site-footer {
+  background-color: $background-color;
+  color: $text-color;
+  border-top: 1px solid $border-default;
+  font-size: 15px;
+  line-height: 1.6;
+
+  a {
+    color: $text-color;
+    font-weight: 400;
+
+    &:hover,
+    &:focus {
+      color: $nordic-lake;
+    }
+  }
+}
+
+.site-footer__inner {
+  max-width: $masthead-max;
+  margin: 0 auto;
+  padding: 56px $masthead-gutter 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 64px;
+
+  @media (max-width: 640px) {
+    padding: 40px 16px 32px;
+  }
+}
+
+.site-footer__about {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  p {
+    max-width: 320px;
+    margin: 0;
+  }
+
+  a:not(.site-footer__logo) {
+    text-decoration: underline;
+  }
+}
+
+.site-footer__logo img {
+  width: 220px;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+}
+
+.site-footer__col {
+  flex: 0 1 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .eyebrow {
+    color: $nordic-blueslate;
+  }
+}
+
+.site-footer__legal {
+  max-width: $masthead-max;
+  margin: 0 auto;
+  padding: 0 $masthead-gutter 32px;
+  font-size: 14px;
+
+  @media (max-width: 640px) {
+    padding: 0 16px 28px;
+  }
+}
+
+/* Topics page (/tags/): popular tiles, roundups callout, A–Z index */
+
+.topics {
+  max-width: $masthead-max;
+  margin: 0 auto;
+  padding: 56px $masthead-gutter 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  font-size: 17px;
+  line-height: 1.6;
+
+  @media (max-width: 640px) {
+    padding: 40px 16px 64px;
+    gap: 48px;
+  }
+
+  h1 {
+    font-family: 'CircularStd', sans-serif;
+    font-size: 56px;
+    line-height: 1.1;
+    font-weight: 400;
+
+    @media (max-width: 640px) {
+      font-size: 40px;
+    }
+  }
+
+  h2 {
+    font-family: 'CircularStd', sans-serif;
+    font-size: 32px;
+    line-height: 1.3;
+    font-weight: 400;
+  }
+}
+
+.topics__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 48px;
+}
+
+.topics__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  p {
+    font-size: 19px;
+  }
+}
+
+.topics__roundups {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 0 1 360px;
+  padding: 20px 24px;
+
+  @media (max-width: 720px) {
+    flex-basis: 100%;
+  }
+  background-color: $surface;
+  color: $text-color;
+  font-weight: 400;
+
+  &:hover,
+  &:focus {
+    color: $text-color;
+
+    .topics__roundups-count {
+      color: $nordic-lake;
+    }
+  }
+}
+
+.topics__roundups-count {
+  font-family: 'CircularStd', sans-serif;
+  font-size: 20px;
+  color: $nordic-blueslate;
+}
+
+.topics__latest {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.topics__count {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.topics__section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.topics__popular {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.topics__tile {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border: 1px solid $border-default;
+  color: $text-color;
+  font-weight: 400;
+
+  &:hover,
+  &:focus {
+    color: $text-color;
+    border-color: $nordic-lake;
+
+    .topics__tile-name {
+      color: $nordic-lake;
+    }
+  }
+}
+
+.topics__tile-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.topics__tile-name {
+  font-family: 'CircularStd', sans-serif;
+  font-size: 24px;
+  color: $nordic-blueslate;
+}
+
+.topics__az-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topics__letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 14px;
+
+  a {
+    font-weight: 400;
+  }
+}
+
+.topics__az {
+  columns: 4 220px;
+  column-gap: 48px;
+  padding-top: 24px;
+  border-top: 1px solid $border-default;
+}
+
+.topics__group {
+  break-inside: avoid;
+  padding-bottom: 20px;
+}
+
+.topics__group-letter {
+  padding-bottom: 4px;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 14px;
+  color: $nordic-blueslate;
+}
+
+.topics__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+  color: $text-color;
+  font-size: 16px;
+  font-weight: 400;
+
+  &:hover,
+  &:focus {
+    color: $nordic-lake;
+  }
+}
+
+/* Search page: our own box, Google's results rendered inline below it */
+
+.search-page {
+  h1 {
+    font-family: 'CircularStd', sans-serif;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+}
+
+// Google's result count and "Sort by" bar
+.search-page .gsc-above-wrapper-area {
+  display: none;
+}
+
+.search-page__form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+
+  // The header has a full search box on wide screens; below 1000px it is only
+  // an icon linking here, so this box stays for phones and tablets.
+  @media (min-width: 1001px) {
+    display: none;
+  }
+
+  input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid $border-strong;
+    border-radius: 0;
+    font-size: 17px;
+    font-family: inherit;
+    color: $text-color;
+    background-color: $background-color;
+    -webkit-appearance: none;
+
+    &:focus {
+      outline: 2px solid $nordic-blue;
+      outline-offset: 1px;
+    }
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Non-home pages keep the reading column; give it room under the new header. */
+
+#container {
+  padding-top: 40px;
+  padding-bottom: 24px;
+}

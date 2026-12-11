@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block seo %}
+  {{ macros::seo(title="Authors | " ~ config.title, description=config.description, permalink=current_url, image=config.extra.logo, kind="website") }}
+{% endblock seo %}
+
+{% block content %}
+{% set authors = load_data(path="data/authors.yml") %}
+<article id="page">
+  <h1>Authors</h1>
+  {% for term in terms %}
+    <h2><a href="{{ term.permalink }}">{% if authors[term.name] %}{{ authors[term.name].name }}{% else %}{{ term.name }}{% endif %}</a></h2>
+    <ul>
+      {% for p in term.pages %}<li><a href="{{ p.permalink }}">{{ p.title }}</a></li>{% endfor %}
+    </ul>
+  {% endfor %}
+</article>
+{% endblock content %}

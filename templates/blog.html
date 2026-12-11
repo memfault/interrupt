@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block seo %}
+  {{ macros::seo(title="Articles | " ~ config.title, description=config.description, permalink=current_url, image=config.extra.logo, kind="website") }}
+{% endblock seo %}
+
+{% block content %}
+{% set authors = load_data(path="data/authors.yml") %}
+<h1 class="listing-title">Articles</h1>
+<ul class="home-list">
+  {% for p in paginator.pages %}
+    {{ macros::post_row(page=p, authors=authors) }}
+  {% endfor %}
+</ul>
+{{ macros::pagination(paginator=paginator) }}
+{% endblock content %}

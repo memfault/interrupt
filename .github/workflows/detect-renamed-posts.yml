@@ -5,7 +5,7 @@ on:
   pull_request:
     branches: [master]
     paths:
-      - '_posts/**'
+      - 'content/blog/**'
 
 jobs:
   detect_renamed_post:

@@ -1,0 +1,830 @@
+@use "sass:color";
+@use "variables" as *;
+@use "mixin" as *;
+
+/* -- General Layout -- */
+
+/* Required for footer to stick to the bottom */
+html, body {
+	height: 100%;
+}
+
+/* Navigation */
+
+#nav, #nav-left {
+  a {
+    display: block;
+    color: $chrome-text;
+    padding: 0.33334em 0;
+    font-size: 1.5em;
+    font-weight: 400;
+    @media (min-width: 940px) {
+      font-size: 1em;
+    }
+    &:hover {
+      background-color: color.adjust($chrome-color, $lightness: -5%);
+    }
+  }
+  span {
+      font-weight: 200;
+    }
+}
+
+#nav {
+  @include nav-position(right);
+}
+
+#nav-left {
+  @include nav-position(left);
+}
+
+/* Toggle class to open menu */
+
+#nav.menu-open {
+  @include open(-14rem);
+}
+
+#nav-left.menu-open-left {
+  @include open(14rem);
+}
+
+/* Separator after menu */
+
+#nav-list:after {
+  display: block;
+  content: '';
+  width: 5rem;
+  height: 1px;
+  margin: 23px auto;
+  background-color: $background-color;
+}
+
+/* Icon menu */
+
+#nav-menu {
+  @include icon-position(right);
+}
+
+#nav-menu-left {
+  @include icon-position(left);
+}
+
+#menu {
+  height: 4px;
+  width: 1.5em;
+  background-color: color.adjust($text-color, $lightness: 35%);
+  margin-top: 8px;
+  &:after, &:before {
+    content: "";
+    display: block;
+    position: relative;
+    height: 4px;
+    width: 1.5em;
+    background-color: color.adjust($text-color, $lightness: 35%);
+    transition: all 0.3s ease-in;
+  }
+  &:before {
+    top: -8px;
+  }
+  &:after {
+    top: 4px;
+  }
+  &.btn-close {
+    background: none;
+  }
+  &.btn-close:before {
+    top: 0;
+    -webkit-transform: rotate(-45deg);
+       -moz-transform: rotate(-45deg);
+        -ms-transform: rotate(-45deg);
+            transform: rotate(-45deg);
+    background-color: $chrome-text;
+  }
+  &.btn-close:after {
+    top: -4px;
+    -webkit-transform: rotate(45deg);
+       -moz-transform: rotate(45deg);
+        -ms-transform: rotate(45deg);
+            transform: rotate(45deg);
+    background-color: $chrome-text;
+  }
+}
+
+/* Main content */
+
+#container {
+	margin:0 auto;
+	max-width: 800px;
+	padding: 0 1.5rem;
+}
+
+#split-container {
+	margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  @media (min-width: 940px) {
+    flex-direction: row;
+    justify-content: center;
+    max-width: 940px;
+  }
+
+  @media (min-width: 1280px) {
+    max-width: 1280px;
+  }
+
+  main {
+    order: 1;
+    width: 640px;
+    max-width: 100%;
+
+    @media (min-width: 640px) {
+      width: 100%;
+    }
+
+    @media (min-width: 940px) {
+      max-width: calc(100% - 300px);
+      padding-right: 40px;
+    }
+  }
+
+  aside {
+    order: 0;
+    width: 100%;
+    display: none;
+
+    @media (min-width: 940px) {
+      display: block;
+      order: 1;
+      width: 300px;
+      position: sticky;
+      top: 20px;
+      padding-right: 35px;
+    }
+
+    @media (min-width: 1024px) {
+      padding-right: 0;
+    }
+  }
+}
+
+
+#header {
+  text-align: center;
+  padding: 24px 0 0 0;
+  position: relative;
+  a {
+  	text-decoration: none;
+  	color: $text-color;
+  	display: inline-block;
+  }
+  img {
+  	display: block;
+  }
+  h1 {
+    font-size: 2.5rem;
+    line-height: 3rem;
+    padding: 0.25rem 0;
+    font-family: 'CircularStd', sans-serif; //Emerald logo font
+    font-weight: 700;
+  }
+  .logo {
+  	max-height: 66px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+  }
+  #title {
+  	max-height: 60px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+  }
+  &:after {
+  	display: block;
+    content: '';
+    width: 5rem;
+    height: 1px;
+    margin: 23px auto;
+    background-color: color.adjust($text-color, $lightness: 70%);
+  }
+}
+
+/* Posts */
+
+#posts {
+  // In topography, we've set li/ul to have margin-left so that
+  // lists are indented properly. With posts, we use a ul
+  // so we have to undo that change.
+  li {
+    list-style-type: none;
+    margin-left: 0;
+  }
+  margin-left: 0;
+}
+
+#post-page {
+  margin-bottom: 1.5em;
+
+  @media (min-width: 940px) {
+    margin-bottom: 1.3334em;
+  }
+}
+
+.post+.post:before {
+    display: block;
+    content: '';
+    width: 5rem;
+    height: 1px;
+    margin: 23px auto;
+    background-color: color.adjust($text-color, $lightness: 70%);
+  }
+
+.by-line {
+  display: block;
+  color: color.adjust($text-color, $lightness: 25%);
+  margin-bottom: 1.5em; /* 24px/16px */
+  font-weight: 200;
+
+  @media (min-width: 940px) {
+    line-height: 1.3334em; /* 24px/18px */
+    margin-bottom: 1.3334em; /* 24px/18px */
+  }
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 24px;
+  -webkit-border-radius: 4px;
+     -moz-border-radius: 4px;
+      -ms-border-radius: 4px;
+          border-radius: 4px;
+
+  &[title="Emerald"] {
+    box-shadow: 0 2px 6px #ddd;
+  }
+}
+
+code {
+  color: color.adjust($text-color, $lightness: 35%);
+}
+
+/* Pages */
+
+#page ul, #page ol {
+  padding-left: 1.5em;
+}
+
+/* Paginator */
+
+.pagination {
+  text-align: center;
+  margin: 2.666668em;
+  span {
+    background-color: color.adjust($background-color, $lightness: -5%);
+    color: $text-color;
+  }
+	a:hover,
+	a:visited,
+	a:focus,
+	a:active {
+		background-color: color.adjust($main-color, $lightness: 5%);
+		color: color.adjust($background-color, $lightness: -20%);
+	}
+}
+.page-item {
+  background-color: $main-color;
+  color: $background-color;
+  padding: 4px 8px;
+  font-weight: 400;
+	display: inline-block;
+	margin-bottom: 0.5em;
+  padding: 0.2em 1em;
+  -webkit-border-radius: 4px;
+     -moz-border-radius: 4px;
+      -ms-border-radius: 4px;
+          border-radius: 4px;
+}
+
+/* Footer */
+
+footer {
+  width: 100%;
+}
+
+#wrap {
+	min-height:100%;
+	position:relative;
+}
+
+.footer-links {
+  padding: 0 0 16px 0;
+
+  a {
+    color: $chrome-text;
+    text-decoration: none;
+    font-weight: 500;
+    &:hover,
+    &:focus {
+      color: color.adjust($chrome-text, $lightness: 20%);
+    }
+  }
+}
+
+
+/* Search */
+#search-results {
+  @media (min-width: 940px) {
+    max-height: 300px;
+    overflow-y: auto;
+    position: relative;
+
+    &:after {
+      content: 'Scroll down to see more';
+      transition: all 0.3s ease-in;
+      text-align: center;
+      display: block;
+      position: sticky;
+      bottom: 0;
+      left: 0;
+      color: #33475b;
+      font-size: 12px;
+      line-height: 4.5rem;
+      width: 100%;
+      height: 50px;
+      opacity: 1;
+      background: -moz-linear-gradient(top, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 50%); /* FF3.6-15 */
+      background: -webkit-linear-gradient(top, rgba(255,255,255,0) 0%,rgba(255,255,255,1) 50%); /* Chrome10-25,Safari5.1-6 */
+      background: linear-gradient(to bottom, rgba(255,255,255,0) 0%,rgba(255,255,255,1) 50%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+      filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00ffffff', endColorstr='#ffffff',GradientType=0 ); /* IE6-9 */
+    }
+
+    &.scrolled-down:after {
+      bottom: -50px;
+      opacity: 0;
+    }
+  }
+}
+
+#search-input {
+  height: 45px;
+  border: 1px solid $light-grey;
+  font-size: 18px;
+  padding: 5px 10px;
+  color: $text-color;
+  background-color: $background-color2;
+  border-radius: 15px;
+}
+
+#results-container {
+  margin-left: 0;
+  margin-bottom: 40px;
+
+  &::after {
+  	display: block;
+    content: '';
+    width: 5rem;
+    height: 1px;
+    margin: 23px auto;
+    background-color: color.adjust($text-color, $lightness: 70%);
+  }
+}
+
+#search-form {
+  display: flex;
+  flex-direction: column;
+
+  label {
+    color: $disabled-color;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -32px;
+      right: 15px;
+      width: 18px;
+      height: 18px;
+      background-repeat: no-repeat;
+      background-size: contain;
+    }
+
+    h3 {
+      font-size: 24px;
+      color: $dark-grey;
+      margin-bottom: 14px;
+      font-family: 'CircularStd', sans-serif;
+    }
+  }
+
+  ~ .hbspt-form {
+    margin-top: 30px;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 5rem;
+      height: 1px;
+      margin: 23px auto;
+      background-color: color.adjust($text-color, $lightness: 70%);
+    }
+
+    h3 {
+      font-size: 24px;
+      color: $dark-grey;
+      margin-bottom: 0;
+      font-family: 'CircularStd', sans-serif;
+    }
+
+    .hs-input {
+      height: 45px;
+      border: 1px solid $light-grey;
+      font-size: 18px;
+      padding: 5px 10px;
+      color: $text-color;
+      background-color: $background-color2;
+      border-radius: 15px;
+      width: 100%;
+    }
+
+    .hs_email {
+      label {
+        color: color.adjust($text-color, $lightness: 25%);
+        line-height: 1.5em;
+        font-weight: 200;
+      }
+    }
+
+    .hs-richtext {
+      p {
+        strong {
+          font-weight: normal;
+        }
+      }
+    }
+
+    .hs-error-msgs {
+      margin-left: 0;
+      list-style: none;
+
+      li {
+        margin-left: 0;
+        padding-left: 10px;
+      }
+    }
+
+    .actions {
+      margin-top: 25px;
+
+      .hs-button {
+        height: 45px;
+        padding-left: 25px;
+        padding-right: 25px;
+        font-size: 18px;
+        font-weight: 400;
+        background-color: $main-color;
+        color: $background-color;
+        border: 0.2rem solid $main-color;
+				border-radius: 2.2rem;
+				cursor: pointer;
+				outline: none;
+      }
+    }
+  }
+}
+
+/* Post share */
+.share-buttons-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 30px;
+
+  > h3 {
+    font-size: 24px;
+    color: $dark-grey;
+    margin-bottom: 0;
+    margin-bottom: 10px;
+    font-family: 'CircularStd', sans-serif;
+  }
+}
+
+#share-buttons {
+  display: flex;
+  vertical-align: middle;
+
+  &::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+
+  > div,
+  > a {
+    position: relative;
+    text-align: left;
+    height: 36px;
+    width: 36px;
+    float: left;
+    text-align: center;
+    border: 1px solid #7D7D7D;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 10px;
+    transition: all 0.3s ease-in;
+
+    > svg {
+      height: 16px;
+      fill: $background-color;
+      transition: all 0.3s ease-in;
+    }
+
+    &:hover {cursor: pointer;}
+
+    &.facebook > svg {fill: #3B5998; height: 18px;}
+    &.twitter > svg {fill: #55ACEE; height: 20px;}
+    &.linkedin > svg {fill: #0077b5; height: 19px;}
+    &.pinterest > svg {fill: #CB2027; height: 20px;}
+    &.gplus > svg {fill: #dd4b39; height: 17px; position: relative; left: 1px;}
+    &.mail > svg {fill: #7D7D7D; height: 14px;}
+    &.instagram > svg {fill: #C73B92;}
+    &.reddit > svg {fill: #FF4602;}
+    &.youtube > svg {fill: #FF0000; height: 18px;}
+    &.github > svg {fill: #222222; height: 18px; padding: 6px 5px 5px;}
+
+    &.facebook:hover {
+      background-color: #3B5998;
+
+      > svg {
+        fill: $background-color;
+      }
+    }
+
+    &.twitter:hover {
+      background-color: #55ACEE;
+
+      > svg {
+        fill: $background-color;
+      }
+    }
+
+    &.linkedin:hover {
+      background-color: #0077b5;
+
+      > svg {
+        fill: $background-color;
+      }
+    }
+
+    &.pinterest:hover {
+      background-color: #CB2027;
+
+      > svg {
+        fill: $background-color;
+      }
+    }
+
+    &.gplus:hover {
+      background-color: #dd4b39;
+
+      > svg {
+        fill: $background-color;
+      }
+    }
+
+    &.mail:hover {
+      background-color: #7D7D7D;
+
+      > svg {
+        fill: $background-color;
+      }
+    }
+
+    &.instagram:hover {
+      background-color: #C73B92;
+
+      > svg {
+        fill: $background-color;
+      }
+    }
+
+    &.reddit:hover {
+      background-color: #FF4602;
+
+      > svg {
+        fill: $background-color;
+      }
+    }
+
+    &.youtube:hover {
+      background-color: #FF0000;
+
+      > svg {
+        fill: $background-color;
+      }
+    }
+
+    &.github:hover {
+      background-color: #222222;
+
+      > svg {
+        fill: $background-color;
+      }
+    }
+  }
+}
+/* Post share */
+
+.chevron-icon {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  margin-left: 2px;
+  transition: all 0.15s ease-in-out;
+}
+
+.sidebar-info-wrapper {
+  > h3 {
+    font-size: 24px;
+    color: $dark-grey;
+    margin-bottom: 0;
+    margin-bottom: 10px;
+    font-family: 'CircularStd', sans-serif;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .nrf-icon {
+    margin-bottom: 0;
+    margin-left: 0;
+    margin-right: auto;
+    max-width: 60%;
+  }
+
+  a .chevron-icon {
+    width: 8px;
+    height: 8px;
+  }
+
+
+}
+
+.home-container {
+  padding-top: 40px;
+
+  @media (min-width: 540px) {
+    padding-top: 0;
+  }
+
+  // Section headings are links, but stay neutral rather than link-colored
+  .home-header-2 a {
+    color: $text-color;
+  }
+
+  .home-header-2 {
+    text-align: center;
+    padding-bottom: 10px;
+    position: relative;
+
+    &::after {
+      display: block;
+      content: '';
+      width: 5rem;
+      height: 1px;
+      margin: 13px auto;
+      background-color: #d5d5d5;
+    }
+  }
+
+  h1.header {
+    padding-top: 0;
+    line-height: 3rem;
+  }
+
+  .logo {
+    width: 150px;
+    height: 150px;
+    display: block;
+    max-height: 66px;
+
+    @media (min-width: 540px) {
+      width: 250px;
+      height: 250px;
+    }
+  }
+
+  // Defaults to 4 columns
+  .list-of-content {
+    margin: 0;
+
+    // Icons inherit currentColor; keep them neutral while the link text stays blue
+    .svg-icon {
+      color: $text-color;
+    }
+
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    flex-direction: row;
+
+    li {
+      flex: 0 0 25%;
+      margin: 0;
+
+      a {
+        padding: 5px;
+      }
+    }
+  }
+
+  // Double column for screens smaller than 800px
+  @media (max-width: 800px) {
+    .list-of-content {
+      li {
+        flex: 0 0 50%;
+      }
+    }
+  }
+
+  // Make single column for screens smaller than 400px
+  @media (max-width: 400px) {
+    .list-of-content {
+      flex-direction: column;
+    }
+  }
+
+  .home-header-2 {
+    margin-top: 30px;
+  }
+
+  #posts {
+    margin-bottom: 10px;
+  }
+
+  .share-buttons-wrapper {
+    align-items: center;
+
+    @media (min-width: 540px) {
+      align-items: start;
+    }
+  }
+
+  .home-show-more {
+    display: flex;
+    max-width: 200px;
+    width: auto;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    margin-bottom: 50px;
+    height: 45px;
+    padding: 0 25px;
+    font-size: 20px;
+    font-weight: 400;
+    background-color: $main-color;
+    color: #FDFDFD;
+    border: 5px solid $main-color;
+    border-radius: 35px;
+    cursor: pointer;
+    outline: none;
+
+    img {
+      margin-left: 5px;
+    }
+  }
+}
+
+.job-post {
+  text-align: center;
+  margin-bottom: 30px;
+  font-family: 'CircularStd', sans-serif;
+
+  a:link, a:visited, a:hover, a:active {
+    color: white;
+  }
+}
+
+.job-post-btn {
+ padding: 10px;
+ border: $main-color;
+ border-style: solid;
+ border-radius: 25px;
+ background-color: $main-color;
+ color: white;
+ position: relative;
+ font-weight: 100;
+}
+
+.home-container .home-about-logo {
+  display: block;
+  max-width: 280px;
+  margin: 0 auto 10px;
+}

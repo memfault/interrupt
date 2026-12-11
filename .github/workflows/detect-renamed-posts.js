@@ -4,6 +4,7 @@ const child_process = require("child_process");
 
 const redirectsFilePath = path.join(
   path.dirname(path.dirname(__dirname)),
+  "static",
   "_redirects"
 );
 
@@ -32,7 +33,7 @@ function updateRedirects(originalName, newName) {
 //     Note: switching to 'refs/remotes/pull/362/merge'.
 //     ...
 //     HEAD is now at 3385152 Merge aee3dbdc3da6eba401ee67de178d100ca2a20431 into c9df39b302eac7c2f79d42541f14789f40584a61
-const gitCommand = `git diff --name-status --diff-filter=R -M5 HEAD^ -- _posts/`;
+const gitCommand = `git diff --name-status --diff-filter=R -M5 HEAD^ -- content/blog/`;
 const renamedFiles = child_process
   .execSync(gitCommand)
   .toString()
@@ -40,7 +41,7 @@ const renamedFiles = child_process
   .filter((file) => file !== "");
 renamedFiles.forEach((file) => {
   // each line should have 3 elements:
-  // R100    _posts/2020-01-01-old-post.md    _posts/2020-01-01-new-post.md
+  // R100    content/blog/2020-01-01-old-post.md    content/blog/2020-01-01-new-post.md
   const fileParts = file.split("\t");
 
   // extract the original and new names

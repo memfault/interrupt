@@ -1,13 +1,9 @@
-# From https://github.com/github/gitignore/blob/master/Jekyll.gitignore
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
+# Zola build output
+/public
+/_site
 
 .DS_Store
-/vendor
 /example/*/build
-/.venv
 /node_modules
 
 # Yarn 2
