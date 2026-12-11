@@ -224,7 +224,8 @@ $dm-link-hover: #C3EDF4;
     color: $dm-text;
   }
 
-  .home-list__item {
+  .home-list__item,
+  ul.home-popular__list li {
     border-color: rgba($dm-text, 0.18);
   }
 
