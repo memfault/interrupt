@@ -14,7 +14,7 @@ html, body {
 #nav, #nav-left {
   a {
     display: block;
-    color: $background-color;
+    color: $chrome-text;
     padding: 0.33334em 0;
     font-size: 1.5em;
     font-weight: 400;
@@ -22,7 +22,7 @@ html, body {
       font-size: 1em;
     }
     &:hover {
-      background-color: color.adjust($main-color, $lightness: 5%);
+      background-color: color.adjust($chrome-color, $lightness: -5%);
     }
   }
   span {
@@ -98,7 +98,7 @@ html, body {
        -moz-transform: rotate(-45deg);
         -ms-transform: rotate(-45deg);
             transform: rotate(-45deg);
-    background-color: $background-color;
+    background-color: $chrome-text;
   }
   &.btn-close:after {
     top: -4px;
@@ -106,7 +106,7 @@ html, body {
        -moz-transform: rotate(45deg);
         -ms-transform: rotate(45deg);
             transform: rotate(45deg);
-    background-color: $background-color;
+    background-color: $chrome-text;
   }
 }
 
@@ -311,8 +311,8 @@ code {
 /* Footer */
 
 footer {
-  background-color: $main-color;
-  color: $background-color;
+  background-color: $chrome-color;
+  color: $chrome-text;
   text-align: center;
   padding: 0.6667em 0;
   text-align: center;
@@ -329,12 +329,12 @@ footer {
   padding: 0 0 16px 0;
 
   a {
-    color: $background-color;
+    color: $chrome-text;
     text-decoration: none;
     font-weight: 500;
     &:hover,
     &:focus {
-      color: color.adjust($background-color, $lightness: -20%);
+      color: color.adjust($chrome-text, $lightness: -10%);
     }
   }
 }
@@ -785,9 +785,9 @@ footer {
     padding: 0 25px;
     font-size: 20px;
     font-weight: 400;
-    background-color: rgb(73, 180, 167);
+    background-color: $main-color;
     color: #FDFDFD;
-    border: 5px solid rgb(73, 180, 167);
+    border: 5px solid $main-color;
     border-radius: 35px;
     cursor: pointer;
     outline: none;
@@ -810,10 +810,10 @@ footer {
 
 .job-post-btn {
  padding: 10px;
- border: #181c44;
+ border: $main-color;
  border-style: solid;
  border-radius: 25px;
- background-color: #181c44;
+ background-color: $main-color;
  color: white;
  position: relative;
  font-weight: 100;

@@ -1,111 +1,120 @@
+@use "sass:color";
+
+// Dark mode palette, from the Nordic brand colors (see _variables.scss).
+$dm-bg: #333F48;                     // Nordic Dark Grey
+$dm-surface: color.adjust($dm-bg, $lightness: 5%);
+$dm-text: #D9E1E2;                   // Nordic Grey Light
+$dm-link: #6AD1E3;                   // Nordic Sky
+$dm-link-hover: #C3EDF4;
+
 // Dark mode styles.
 // Applied when data-theme="dark" is set on <html>, or when the user's
 // system preference is dark and no explicit theme has been chosen.
 
 @mixin dark-theme {
-  background-color: #1a1b2e;
-  color: #e0e0ea;
+  background-color: $dm-bg;
+  color: $dm-text;
 
   a {
-    color: #7eb8f7;
+    color: $dm-link;
     &:hover,
     &:focus {
-      color: #a8d0ff;
+      color: $dm-link-hover;
     }
   }
 
   article .content a:not(.footnote):not(.anchorjs-link) {
-    border-bottom-color: rgba(#7eb8f7, 0.35);
+    border-bottom-color: rgba($dm-link, 0.35);
     &:hover,
     &:focus {
-      border-bottom-color: #7eb8f7;
+      border-bottom-color: $dm-link;
     }
   }
 
   article .content .footnote {
-    color: #7eb8f7;
+    color: $dm-link;
   }
 
   code {
-    color: #b8b8cc;
+    color: $dm-text;
   }
 
   // Header
   #header {
     a {
-      color: #e0e0ea;
+      color: $dm-text;
     }
     &:after {
-      background-color: rgba(#e0e0ea, 0.18);
+      background-color: rgba($dm-text, 0.18);
     }
   }
 
   // Post dividers
   .post + .post:before,
   .content:after {
-    background-color: rgba(#e0e0ea, 0.18);
+    background-color: rgba($dm-text, 0.18);
   }
 
   .by-line {
-    color: rgba(#e0e0ea, 0.58);
+    color: rgba($dm-text, 0.58);
   }
 
   // Search
   #search-input {
-    background-color: #252641;
-    color: #e0e0ea;
-    border-color: rgba(#e0e0ea, 0.22);
+    background-color: $dm-surface;
+    color: $dm-text;
+    border-color: rgba($dm-text, 0.22);
   }
 
   #search-results {
     &:after {
-      background: linear-gradient(to bottom, rgba(26, 27, 46, 0) 0%, rgba(26, 27, 46, 1) 50%);
+      background: linear-gradient(to bottom, rgba($dm-bg, 0) 0%, $dm-bg 50%);
       filter: none;
-      color: #9090a8;
+      color: $dm-text;
     }
   }
 
   // Tables
   table {
-    border-color: rgba(#e0e0ea, 0.2);
+    border-color: rgba($dm-text, 0.2);
   }
 
   thead th {
-    background-color: #252641;
-    color: #e0e0ea;
-    border-color: rgba(#e0e0ea, 0.2);
+    background-color: $dm-surface;
+    color: $dm-text;
+    border-color: rgba($dm-text, 0.2);
   }
 
   tbody td {
-    border-color: rgba(#e0e0ea, 0.2);
-    color: #e0e0ea;
+    border-color: rgba($dm-text, 0.2);
+    color: $dm-text;
     text-shadow: none;
-    background-color: #1a1b2e;
+    background-color: $dm-bg;
   }
 
   // Table of contents
   #markdown-toc {
-    background-color: rgba(#e0e0ea, 0.07);
-    color: #e0e0ea;
+    background-color: rgba($dm-text, 0.07);
+    color: $dm-text;
   }
 
   // Pagination
   .pagination span {
-    background-color: #252641;
-    color: #e0e0ea;
+    background-color: $dm-surface;
+    color: $dm-text;
   }
 
   // Blockquote
   blockquote {
-    background-color: #252641 !important;
-    border-left-color: rgba(#e0e0ea, 0.25);
-    color: rgba(#e0e0ea, 0.75);
+    background-color: $dm-surface !important;
+    border-left-color: rgba($dm-text, 0.25);
+    color: rgba($dm-text, 0.75);
   }
 
   // Sidebar headings (explicit color: $dark-grey in light mode is nearly invisible on dark bg)
   // !important needed to beat ID-selector rules like #search-form label h3
   h3 {
-    color: #e0e0ea !important;
+    color: $dm-text !important;
   }
 
   // Google CSE widget containers
@@ -115,25 +124,58 @@
   .gsc-input-box-focus,
   table.gsc-search-box,
   td.gsc-input {
-    background-color: #252641 !important;
-    border-color: rgba(#e0e0ea, 0.22) !important;
+    background-color: $dm-surface !important;
+    border-color: rgba($dm-text, 0.22) !important;
   }
 
   input.gsc-input,
   .gsc-input input {
-    background-color: #252641 !important;
-    color: #e0e0ea !important;
+    background-color: $dm-surface !important;
+    color: $dm-text !important;
   }
 
   // HubSpot subscribe form input
   .hbspt-form .hs-input {
-    background-color: #252641 !important;
-    color: #e0e0ea !important;
-    border-color: rgba(#e0e0ea, 0.22) !important;
+    background-color: $dm-surface !important;
+    color: $dm-text !important;
+    border-color: rgba($dm-text, 0.22) !important;
   }
 
   .hbspt-form .hs_email label {
-    color: rgba(#e0e0ea, 0.7) !important;
+    color: rgba($dm-text, 0.7) !important;
+  }
+
+  // Nav sidebar and footer keep Nordic Blue with Dark Grey text in dark mode
+  footer a {
+    color: $dm-bg;
+    &:hover,
+    &:focus {
+      color: color.adjust($dm-bg, $lightness: -10%);
+    }
+  }
+
+  // Blueslate buttons and tags would vanish on Dark Grey, so use Sky
+  .hbspt-form .hs-button,
+  .home-show-more,
+  .page-item,
+  .job-post-btn {
+    background-color: $dm-link;
+    border-color: $dm-link;
+    color: $dm-bg;
+  }
+
+  // The chevron is a white SVG; make it dark on the Sky button
+  .home-show-more img {
+    filter: brightness(0);
+  }
+
+  .post-tag {
+    background: rgba($dm-link, 0.15);
+    color: $dm-link;
+    &:hover {
+      background: $dm-link;
+      color: $dm-bg;
+    }
   }
 
   // Logos with a dark-mode variant (_includes/themed-img.html)
@@ -183,13 +225,13 @@ html[data-theme="light"] .theme-dark-only {
   background: none;
   border: none;
   cursor: pointer;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba($dm-bg, 0.85);
   font-size: 0.95em;
   padding: 4px 0;
   margin: 0 auto;
 
   &:hover {
-    color: white;
+    color: $dm-bg;
   }
 
   i {

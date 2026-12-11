@@ -23,11 +23,11 @@
 @mixin nav-position($position) {
 	width: 14rem;
   position: fixed;
-  background-color: $main-color;
+  background-color: $chrome-color;
   top: 0;
   bottom: 0;
   #{$position}: -14rem;
-  color: $background-color;
+  color: $chrome-text;
   opacity: 0.95;
   -webkit-transition: transform 0.3s ease-in;
      -moz-transition: transform 0.3s ease-in;
