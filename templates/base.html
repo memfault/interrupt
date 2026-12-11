@@ -68,11 +68,11 @@
 
         <nav class="site-nav" aria-label="Main">
           <a href="{{ get_url(path='@/blog/_index.md') }}" {% if current_path is starting_with("/blog") %}aria-current="page"{% endif %}>Articles</a>
-          <a href="{{ get_url(path='tags') }}/" {% if current_path is starting_with("/tags") and current_path != "/tags/roundup/" %}aria-current="page"{% endif %}>Topics</a>
-          <a href="{{ get_url(path='tags/roundup') }}/" {% if current_path == "/tags/roundup/" %}aria-current="page"{% endif %}>Roundups</a>
+          <a href="{{ get_url(path='tags') }}/" {% if current_path is starting_with("/tags") %}aria-current="page"{% endif %}>Topics</a>
           <a href="{{ get_url(path='@/events.md') }}" {% if current_path is starting_with("/events") %}aria-current="page"{% endif %}>Events</a>
           <a href="{{ get_url(path='@/jobs.md') }}" {% if current_path is starting_with("/jobs") %}aria-current="page"{% endif %}>Jobs</a>
           <a href="https://interrupt.memfault.com/slack" target="_blank" rel="noopener">Slack</a>
+          <a href="https://nrfcloud.nordicsemi.com/" target="_blank" rel="noopener">nRF Cloud</a>
         </nav>
 
         <div class="site-actions">
