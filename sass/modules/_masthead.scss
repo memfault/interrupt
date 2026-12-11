@@ -855,6 +855,11 @@ ul.home-popular__list {
   }
 }
 
+// Google's result count and "Sort by" bar
+.search-page .gsc-above-wrapper-area {
+  display: none;
+}
+
 .search-page__form {
   display: flex;
   gap: 12px;
