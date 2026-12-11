@@ -646,6 +646,19 @@ ul.home-popular__list {
   }
 }
 
+.newsletter-band__recaptcha {
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(#ffffff, 0.85);
+
+  a {
+    color: #ffffff;
+    font-weight: 400;
+    text-decoration: underline;
+  }
+}
+
 .newsletter-band__copy {
   flex: 1 1 360px;
   min-width: 0;
@@ -711,6 +724,25 @@ ul.home-popular__list {
 
     .actions {
       margin: 0;
+    }
+
+    // Invisible reCAPTCHA only challenges on submit. Keep it in the page so the
+    // check still runs, but out of the layout so the button takes its place.
+    form {
+      position: relative;
+    }
+
+    // The email field keeps its own full-width row, as before.
+    .hs_email {
+      flex-basis: 100%;
+    }
+
+    .hs_recaptcha {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      visibility: hidden;
     }
 
     .hs-button {
