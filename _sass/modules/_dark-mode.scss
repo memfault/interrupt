@@ -145,6 +145,11 @@ $dm-link-hover: #C3EDF4;
     color: rgba($dm-text, 0.7) !important;
   }
 
+  .home-container .home-header-2 a,
+  .home-container .list-of-content .svg-icon {
+    color: $dm-text;
+  }
+
   // Nav sidebar and footer keep Nordic Blue with Dark Grey text in dark mode
   footer a {
     color: $dm-bg;
