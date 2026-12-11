@@ -1,10 +1,9 @@
 [build]
-  command = "jekyll build && cp _redirects _site/"
+  command = "zola build --output-dir _site --force"
   publish = "_site"
-  # this enables lunr.js search index generation
-  environment = { JEKYLL_ENV = "production" }
+  environment = { ZOLA_VERSION = "0.22.1" }
 
 # Deploy Preview context: All Deploy Previews
 # will inherit these settings.
 [context.deploy-preview]
-  command = "jekyll build --trace -D --future && cp _redirects _site/"
+  command = "zola build --drafts --base-url $DEPLOY_PRIME_URL --output-dir _site --force"

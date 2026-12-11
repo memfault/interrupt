@@ -1,8 +1,8 @@
 {
   "scripts": {
-    "lint:prettier": "prettier --check _posts _drafts",
-    "lint:typos": "typos _posts _drafts",
-    "lint:prettier:fix": "prettier --write _posts _drafts"
+    "lint:prettier": "prettier --check content/blog",
+    "lint:typos": "typos content/blog",
+    "lint:prettier:fix": "prettier --write content/blog"
   },
   "dependencies": {
     "lefthook": "^1.6.16",

@@ -1,0 +1,104 @@
+/blog/feed.xml /feed.xml
+/blog/code-of-conduct /code-of-conduct
+/blog/code-of-conduct /code-of-conduct
+/blog/cortex-m-fault-debug /blog/cortex-m-hardfault-debug
+/blog/swig-for-c-and-lua-copy /blog/swig-for-c-and-lua
+/blog/drafting-a-c-dev-environment /blog/a-modern-c-dev-env
+/blog/mcu-periphral-forwarding /blog/mcu-peripheral-forwarding
+/blog/boostrapping-libc-with-newlib /blog/bootstrapping-libc-with-newlib
+
+/blog/authors/* /authors/:splat
+
+# Stable redirect for subscribing to Interrupt's Event calendar.
+# Here in case we switch to Google Calendar or another provider in the future
+/events-calendar https://airtable.com/shrPIHX3y3gQ0WlRd/iCal?timeZone=America%2FLos_Angeles&userLocale=en
+
+# Stable redirect for joining the Interrupt Slack. Slack invite links expire,
+# so update the target here when rotating it. 302 so browsers don't cache it.
+/slack https://join.slack.com/t/theinterrupt/shared_invite/zt-4jqe7pb4x-NAPMR91aFNri6p8BlGzCoQ 302
+
+# Zola moved tag pages from /tag/<name>/ to /tags/<name>/ and blog pagination
+# from /blog/pageN/ to /blog/page/N/.
+/tag/* /tags/:splat 301
+/blog/page2/ /blog/page/2/ 301
+/blog/page2 /blog/page/2/ 301
+/blog/page3/ /blog/page/3/ 301
+/blog/page3 /blog/page/3/ 301
+/blog/page4/ /blog/page/4/ 301
+/blog/page4 /blog/page/4/ 301
+/blog/page5/ /blog/page/5/ 301
+/blog/page5 /blog/page/5/ 301
+/blog/page6/ /blog/page/6/ 301
+/blog/page6 /blog/page/6/ 301
+/blog/page7/ /blog/page/7/ 301
+/blog/page7 /blog/page/7/ 301
+/blog/page8/ /blog/page/8/ 301
+/blog/page8 /blog/page/8/ 301
+/blog/page9/ /blog/page/9/ 301
+/blog/page9 /blog/page/9/ 301
+/blog/page10/ /blog/page/10/ 301
+/blog/page10 /blog/page/10/ 301
+/blog/page11/ /blog/page/11/ 301
+/blog/page11 /blog/page/11/ 301
+/blog/page12/ /blog/page/12/ 301
+/blog/page12 /blog/page/12/ 301
+/blog/page13/ /blog/page/13/ 301
+/blog/page13 /blog/page/13/ 301
+/blog/page14/ /blog/page/14/ 301
+/blog/page14 /blog/page/14/ 301
+/blog/page15/ /blog/page/15/ 301
+/blog/page15 /blog/page/15/ 301
+/blog/page16/ /blog/page/16/ 301
+/blog/page16 /blog/page/16/ 301
+/blog/page17/ /blog/page/17/ 301
+/blog/page17 /blog/page/17/ 301
+/blog/page18/ /blog/page/18/ 301
+/blog/page18 /blog/page/18/ 301
+/blog/page19/ /blog/page/19/ 301
+/blog/page19 /blog/page/19/ 301
+/blog/page20/ /blog/page/20/ 301
+/blog/page20 /blog/page/20/ 301
+/blog/page21/ /blog/page/21/ 301
+/blog/page21 /blog/page/21/ 301
+/blog/page22/ /blog/page/22/ 301
+/blog/page22 /blog/page/22/ 301
+/blog/page23/ /blog/page/23/ 301
+/blog/page23 /blog/page/23/ 301
+/blog/page24/ /blog/page/24/ 301
+/blog/page24 /blog/page/24/ 301
+/blog/page25/ /blog/page/25/ 301
+/blog/page25 /blog/page/25/ 301
+/blog/page26/ /blog/page/26/ 301
+/blog/page26 /blog/page/26/ 301
+/blog/page27/ /blog/page/27/ 301
+/blog/page27 /blog/page/27/ 301
+/blog/page28/ /blog/page/28/ 301
+/blog/page28 /blog/page/28/ 301
+/blog/page29/ /blog/page/29/ 301
+/blog/page29 /blog/page/29/ 301
+/blog/page30/ /blog/page/30/ 301
+/blog/page30 /blog/page/30/ 301
+/blog/page31/ /blog/page/31/ 301
+/blog/page31 /blog/page/31/ 301
+/blog/page32/ /blog/page/32/ 301
+/blog/page32 /blog/page/32/ 301
+/blog/page33/ /blog/page/33/ 301
+/blog/page33 /blog/page/33/ 301
+/blog/page34/ /blog/page/34/ 301
+/blog/page34 /blog/page/34/ 301
+/blog/page35/ /blog/page/35/ 301
+/blog/page35 /blog/page/35/ 301
+/blog/page36/ /blog/page/36/ 301
+/blog/page36 /blog/page/36/ 301
+/blog/page37/ /blog/page/37/ 301
+/blog/page37 /blog/page/37/ 301
+/blog/page38/ /blog/page/38/ 301
+/blog/page38 /blog/page/38/ 301
+/blog/page39/ /blog/page/39/ 301
+/blog/page39 /blog/page/39/ 301
+/blog/page40/ /blog/page/40/ 301
+/blog/page40 /blog/page/40/ 301
+
+# Custom 404 page
+# https://docs.netlify.com/routing/redirects/redirect-options/#custom-404-page-handling
+/* /404.html 404

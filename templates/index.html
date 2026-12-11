@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block main %}
+{% set blog = get_section(path="blog/_index.md") %}
+{% set posts = blog.pages %}
+{% set_global featured = "" %}
+{% for p in posts %}
+  {% if not featured and not p.taxonomies.tags is containing("roundup") %}
+    {% set_global featured = p %}
+  {% endif %}
+{% endfor %}
+{% set authors = load_data(path="data/authors.yml") %}
+
+<main class="home">
+  <section class="home-hero">
+    <div class="home-hero__intro">
+      <h1>Welcome to the Interrupt Community</h1>
+      <p class="home-hero__lede">
+        Interrupt is a community of engineers, hobbyists, and enthusiasts with a shared passion for hardware and firmware development. We come together to share best practices, problem-solve, collaborate on projects, and advance the embedded community.
+      </p>
+      <p class="home-hero__origin">
+        Created by the founders of Memfault, now part of the <a href="https://nrfcloud.nordicsemi.com/">nRF Cloud</a> team at <a href="https://www.nordicsemi.com/">Nordic Semiconductor</a>.
+      </p>
+      <div class="home-hero__actions">
+        <a class="site-button site-button--primary site-button--large" href="#recent-articles">Read the latest</a>
+        <a class="site-button site-button--outline site-button--large" href="{{ get_url(path='@/contributing.md') }}">Write for Interrupt</a>
+      </div>
+    </div>
+
+    {% if featured %}
+    <a class="home-featured" href="{{ featured.permalink }}">
+      <span class="eyebrow">Latest article</span>
+      <span class="home-featured__title">{{ featured.title }}</span>
+      <span class="home-featured__excerpt">{{ macros::excerpt_text(page=featured, words=32) }}</span>
+      <span class="home-featured__meta">{% if featured.taxonomies.authors %}{% set key = featured.taxonomies.authors | first %}{% if authors[key] %}{{ authors[key].name }} · {% endif %}{% endif %}{{ macros::post_date(date=featured.date) }}</span>
+      {% if featured.taxonomies.tags %}
+      <span class="home-tags">
+        {% for tag in featured.taxonomies.tags | slice(end=3) %}<span class="home-tag">{{ tag }}</span>{% endfor %}
+      </span>
+      {% endif %}
+    </a>
+    {% endif %}
+  </section>
+
+  <section class="home-section">
+    <nav class="home-topics" aria-label="Topics">
+      <span class="eyebrow">Topics</span>
+      {% for topic in section.extra.topics %}
+        {% set term = get_taxonomy_term(kind="tags", term=topic.tag, required=false) %}
+        {% if term %}
+        <a class="home-topic" href="{{ term.permalink }}">{{ topic.label }}<span class="home-topic__count">{{ term.page_count }}</span></a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+  </section>
+
+  <section class="home-section home-recent" id="recent-articles">
+    <h2 class="home-section__title">Recent articles</h2>
+    <ul class="home-list">
+      {% set_global shown = 0 %}
+      {% for p in posts %}
+        {% if shown < 5 and p.permalink != featured.permalink %}
+          {{ macros::post_row(page=p, authors=authors) }}
+          {% set_global shown = shown + 1 %}
+        {% endif %}
+      {% endfor %}
+    </ul>
+    <a class="home-more" href="{{ blog.permalink }}">Browse all {{ posts | length }} articles ↗</a>
+  </section>
+
+  {% set top = load_data(path="data/top_posts.yml") %}
+  <section class="home-section home-popular" id="top-blog-posts">
+    <h2 class="home-section__title">Most read</h2>
+    <ul class="home-popular__list">
+      {% set_global count = 0 %}
+      {% for p in posts %}
+        {% set file = p.relative_path | split(pat="/") | last | replace(from=".md", to="") %}
+        {% if count < 6 and top.posts is containing(file) %}
+          <li><a href="{{ p.permalink }}">{{ p.title }}</a></li>
+          {% set_global count = count + 1 %}
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+
+  {{ macros::newsletter_band() }}
+</main>
+{% endblock main %}

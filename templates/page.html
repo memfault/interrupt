@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block seo %}
+  {{ macros::seo(title=page.title ~ " | " ~ config.title, description=page.description | default(value=config.description), permalink=page.permalink, image=config.extra.logo, kind="website") }}
+{% endblock seo %}
+
+{% block content %}
+<article id="page">
+  {{ page.content | safe }}
+</article>
+{% endblock content %}

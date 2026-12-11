@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block seo %}
+  {% set authors = load_data(path="data/authors.yml") %}
+  {% set_global author_name = "" %}
+  {% if page.taxonomies.authors %}{% set key = page.taxonomies.authors | first %}{% if authors[key] %}{% set_global author_name = authors[key].name %}{% endif %}{% endif %}
+  {{ macros::seo(title=page.title ~ " | " ~ config.title, description=page.description | default(value=""), page=page, permalink=page.permalink, image=page.extra.image | default(value=config.extra.default_image), kind="article", date=page.date, author_name=author_name) }}
+{% endblock seo %}
+
+{% block content %}
+{% set authors = load_data(path="data/authors.yml") %}
+{% set_global author = "" %}
+{% set_global author_key = "" %}
+{% if page.taxonomies.authors %}
+  {% set_global author_key = page.taxonomies.authors | first %}
+  {% if authors[author_key] %}{% set_global author = authors[author_key] %}{% endif %}
+{% endif %}
+
+<article id="post-page">
+  <h2>{{ page.title }}</h2>
+  <div class="by-line">
+    {{ macros::post_date(date=page.date) }}
+    {% if author %}<span>by <a href="{{ get_taxonomy_url(kind='authors', name=author_key) }}">{{ author.name }}</a></span>{% endif %}
+  </div>
+
+  <div class="content">
+    {% if page.content is containing("<!-- toc -->") %}
+      {% set parts = page.content | split(pat="<!-- toc -->") %}
+      {{ parts | first | safe }}
+      {{ macros::toc(toc=page.toc, content=page.content, depth=page.extra.toc_depth | default(value=3)) }}
+      {{ parts | slice(start=1) | join(sep="") | safe }}
+    {% else %}
+      {{ page.content | safe }}
+    {% endif %}
+  </div>
+
+  {% if author %}
+  <div class="author">
+    {% if author.image %}<img src="{{ get_url(path=author.image) }}" alt="" />{% endif %}
+    <span>
+      <a href="{{ get_taxonomy_url(kind='authors', name=author_key) }}">{{ author.name }}</a> {{ author.blurb }}<br />
+      {{ macros::author_social(author=author) }}
+    </span>
+  </div>
+  {% endif %}
+
+  {{ macros::share_buttons(permalink=page.permalink, title=page.title) }}
+
+  <div id="discourse-comments"></div>
+</article>
+
+{{ macros::newsletter_band() }}
+{% endblock content %}
+
+{% block scripts %}
+<script src="{{ get_url(path='js/anchor.min.js') }}"></script>
+<script type="text/javascript">
+  DiscourseEmbed = { discourseUrl: 'https://community.memfault.com/', discourseEmbedUrl: '{{ page.permalink }}' };
+  (function() {
+    var d = document.createElement('script'); d.type = 'text/javascript'; d.async = true;
+    d.src = DiscourseEmbed.discourseUrl + 'javascripts/embed.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(d);
+  })();
+  anchors.options.visible = 'hover';
+  anchors.add('#post-page .content h1, #post-page .content h2, #post-page .content h3, #post-page .content h4, #post-page .content h5, #post-page .content h6');
+  anchors.remove('#toc h2, .newsletter-band h2');
+</script>
+{% if page.extra.mermaid %}
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+  document.querySelectorAll('code[data-lang="mermaid"]').forEach(function (code) {
+    var div = document.createElement('div');
+    div.className = 'mermaid';
+    div.textContent = code.textContent;
+    code.closest('pre').replaceWith(div);
+  });
+  mermaid.initialize({ startOnLoad: true, theme: 'default' });
+</script>
+{% endif %}
+{% endblock scripts %}

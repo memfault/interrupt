@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="img/interrupt-wordmark-on-dark.png">
-    <img width="300" alt="Interrupt" src="img/interrupt-wordmark.png">
+    <source media="(prefers-color-scheme: dark)" srcset="static/img/interrupt-wordmark-on-dark.png">
+    <img width="300" alt="Interrupt" src="static/img/interrupt-wordmark.png">
   </picture>
 </p>
 
@@ -23,78 +23,48 @@ request!
 
 ## Running
 
-### Docker (Recommended)
+The site is built with [Zola](https://www.getzola.org/), a single binary with no
+other dependencies.
 
-Follow the instructions in the
-[Install Docker Engine](https://docs.docker.com/engine/install/) according to
-your operating system.
+1. [Install Zola](https://www.getzola.org/documentation/getting-started/installation/)
+   (for example `brew install zola`). The production build pins the version in
+   `cloudflare_build.sh`.
+2. Clone the repo and serve it:
 
-Clone the repo, run in docker:
+   ```bash
+   $ git clone https://github.com/memfault/interrupt.git
+   $ cd interrupt
+   $ zola serve --drafts
+   ```
 
-```bash
-$ git clone https://github.com/memfault/interrupt.git
-$ cd interrupt
-$ ./interrupt-server.sh
-```
+   The site is at [http://127.0.0.1:1111](http://127.0.0.1:1111) and reloads
+   as you edit.
 
-You can now access the server at [http://0.0.0.0:4000](http://0.0.0.0:4000)
+`zola build` writes the site to `public/` and fails on broken internal links,
+including links to headings in other posts.
 
-### Locally
+### Layout
 
-You'll need:
+- `content/blog/`: posts, named `YYYY-MM-DD-slug.md`. Drafts have
+  `draft: true` and no date prefix. Start from `post-templates/`.
+- `data/authors.yml`: author bios, keyed by the name used in a post's
+  `taxonomies.authors`.
+- `templates/`: page templates ([Tera](https://keats.github.io/tera/docs/)).
+- `sass/`: styles. `static/`: images, scripts, fonts and `_redirects`.
 
-- Python 3.8 or later
-- Ruby 3.3.8
+### Linters
 
 Optionally, to run the linters, you'll need `yarn` (easy way is via
-[`volta`](https://volta.sh/)).
-
-#### Install Dependencies
-
-Clone the repo and install Python dependencies:
-
-```bash
-$ git clone https://github.com/memfault/interrupt.git
-$ cd interrupt
-# Setup a virtual environment to avoid cluttering your system
-$ python3 -m venv .venv
-# Activate the environment
-$ source .venv/bin/activate
-$ pip install -r requirements.txt
-```
-
-The virtual environment can be deactivated with `deactivate`.
-
-We highly recommend setting up a version manager for Ruby, such as `rbenv`.
-Follow the instructions [here](https://github.com/rbenv/rbenv) to set it up for
-your operating system and install the right version of Ruby.
-
-Install Ruby dependencies:
-
-```bash
-# Check that your Ruby version is correct
-$ ruby -v
-$ bundle install
-```
-
-Install `yarn` dependencies (this also installs the git hooks):
+[`volta`](https://volta.sh/)). Install the dependencies, which also installs
+the git hooks:
 
 ```bash
 $ yarn install
 ```
 
-#### Launch
-
-Serve with the following command, which will also open up the site in your
-browser:
-
-```bash
-$ bundle exec jekyll serve --drafts --livereload --open-url --future
-```
-
 ## Acknowledgements
 
-Interrupt is based on the Emerald theme by
+Interrupt's original design was based on the Emerald theme by
 [Jacopo Rabolini](https://www.jacoporabolini.com/). Emerald is available on
 [Github](https://github.com/KingFelix/emerald).
 

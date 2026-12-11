@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block seo %}
+  {% set authors = load_data(path="data/authors.yml") %}
+  {% set a = authors[term.name] | default(value=false) %}
+  {{ macros::seo(title="Author: " ~ term.name ~ " | " ~ config.title, description="Interrupt articles by " ~ term.name, permalink=current_url, image=config.extra.logo, kind="profile") }}
+{% endblock seo %}
+
+{% block content %}
+{% set authors = load_data(path="data/authors.yml") %}
+{% set author = authors[term.name] | default(value=false) %}
+<article id="author-page">
+  {% if author %}
+    <h2>{% if author.web %}<a href="{{ author.web }}">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}</h2>
+    {{ macros::author_social(author=author) }}
+    <p>{{ author.name }} {{ author.blurb }}</p>
+  {% else %}
+    <h2>{{ term.name }}</h2>
+  {% endif %}
+  <h3>Posts</h3>
+  <ul class="home-list">
+    {% for p in term.pages %}
+      {{ macros::post_row(page=p, authors=authors) }}
+    {% endfor %}
+  </ul>
+</article>
+{% endblock content %}

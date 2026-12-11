@@ -1,0 +1,43 @@
+base_url = "https://interrupt.memfault.com"
+title = "Interrupt"
+description = "A community and blog for embedded software makers"
+default_language = "en"
+
+compile_sass = true
+build_search_index = false
+
+# RSS 2.0 at /feed.xml (rendered by templates/feed.xml)
+generate_feeds = true
+feed_filenames = ["feed.xml"]
+
+taxonomies = [
+  # /tags/ lists every tag; old /tag/<name>/ links redirect (static/_redirects)
+  { name = "tags" },
+  { name = "authors" },
+]
+
+[slugify]
+# Keep file names (practical_zephyr_basics, using-pypi-packages-with-GDB) and tag
+# names (c++) exactly as they are, so URLs match the old Jekyll site
+paths = "safe"
+taxonomies = "safe"
+
+[markdown]
+smart_punctuation = true
+external_links_target_blank = true
+bottom_footnotes = true
+
+[markdown.highlighting]
+theme = "monokai"
+
+[link_checker]
+internal_level = "error"
+external_level = "warn"
+
+[extra]
+logo = "/img/interrupt-logo-1200px.png"
+default_image = "/img/interrupt-cover-1200px.png"
+author_name = "Nordic Semiconductor"
+author_url = "https://nrfcloud.nordicsemi.com/"
+google_site_verification = "2qyLRd8BiI5o3XnqssLvbzPDJ-2S6ytb9iLoNoz1Z9M"
+subscribe_url = "https://go.memfault.com/interrupt-subscribe"

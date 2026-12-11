@@ -1,16 +1,17 @@
 ---
 name: publish-article
 description:
-  Publish an Interrupt draft. Moves a user-named article from _drafts/ to
-  _posts/ after auditing it against the publishing checklist in
+  Publish an Interrupt draft. Renames a user-named draft in content/blog/ to its
+  dated file name and clears `draft: true` after auditing it against the publishing checklist in
   .gitmessage-publish-article and proposing fixes. Use when the user asks to
   publish, ship, or promote a draft article.
 ---
 
 # Publish an article
 
-Takes one draft from `_drafts/`, audits it against the publishing checklist,
-proposes fixes, and moves it to `_posts/`. The user is the gatekeeper: every
+Takes one draft from `content/blog/` (a file with `draft: true` and no date
+prefix), audits it against the publishing checklist, proposes fixes, and renames
+it to `content/blog/YYYY-MM-DD-<slug>.md` with `draft: true` removed. The user is the gatekeeper: every
 file change (edits, rename, move) is shown as a proposal first and applied only
 after the user approves it.
 
@@ -23,17 +24,17 @@ in the report.
 ## Steps
 
 1. **Resolve the draft.** Use the draft the user named. If they named none, or
-   the name matches more than one file, list the files in `_drafts/` (skip the
-   `_`-prefixed templates) and ask which one. Done when you have one existing
+   the name matches more than one file, list the drafts in `content/blog/`
+   (files with `draft: true`) and ask which one. Done when you have one existing
    file path.
 
 2. **Settle the publish date and slug.** Ask the user for the publish date,
    offering today's date as the default. Propose a slug (see "URL" below). Done
    when the user has confirmed both, which fixes the target path
-   `_posts/YYYY-MM-DD-<slug>.md`.
+   `content/blog/YYYY-MM-DD-<slug>.md`.
 
 3. **Audit.** Read `.gitmessage-publish-article`, the whole draft, and
-   `_data/authors.yml`. Check the draft against every checklist item using the
+   `data/authors.yml`. Check the draft against every checklist item using the
    guidance below. Done when every item has a status: pass, fail (with a
    concrete proposed change), or needs-human (something you cannot verify, such
    as how an image looks, with the reason).
@@ -44,15 +45,16 @@ in the report.
    once). Done when every proposed change has an explicit answer.
 
 5. **Apply.** Move the file with
-   `git mv _drafts/<draft>.md _posts/YYYY-MM-DD-<slug>.md`, then apply the
-   approved changes and only those. If the user rejected the move itself, stop
+   `git mv content/blog/<draft>.md content/blog/YYYY-MM-DD-<slug>.md`, remove
+   `draft: true` from its front matter, then apply the approved changes and only
+   those. If the user rejected the move itself, stop
    here and report.
 
 6. **Verify.** Run `yarn prettier --write --prose-wrap=always <post>` and
    `yarn typos --config _typos.toml <post>` (the same checks the pre-commit hook
    runs) and propose fixes for any typos it reports, back through step 4. Offer
-   to build the site locally (`bundle exec jekyll serve --livereload --future`)
-   so the user can eyeball images and code blocks.
+   to build the site locally (`zola serve`) so the user can eyeball images and
+   code blocks. `zola build` also fails on broken internal links and anchors.
 
 7. **Hand off.** Fill in `.gitmessage-publish-article` as a ready-to-use commit
    / PR message: article title, author's GitHub handle from `authors.yml`, and
@@ -64,13 +66,15 @@ in the report.
 
 Repo facts the checks rely on:
 
-- Posts are served at `/blog/:title` (`permalink` in `_config.yml`), where
-  `:title` is the filename after the date. The filename is the URL.
-- Front matter keys used by recent posts: `title`, `description`, `author`,
-  `tags`. The publish date comes from the filename; a `date:` key in front
-  matter overrides it.
-- Internal links use `{% post_url YYYY-MM-DD-slug %}`. Images use
-  `{% img_url path/under/img %}`, resolving to `img/<path>`.
+- The site is built with Zola. Posts are served at `/blog/<slug>/`, where the
+  slug is the filename after the date. The filename is the URL.
+- Front matter (YAML) used by recent posts: `title`, `description`, and
+  `taxonomies` with `tags: [...]` and `authors: [<key>]`. The publish date comes
+  from the filename; a `date:` key in front matter overrides it.
+- Internal links use `@/blog/YYYY-MM-DD-slug.md` (optionally with `#anchor`).
+  Images use `/img/path/under/img`, served from `static/img/<path>`.
+- Headings can carry attributes: `## Title {#custom-id .no_toc}`. `.no_toc`
+  keeps a heading out of the table of contents (`<!-- toc -->`).
 - The excerpt sits between `<!-- excerpt start -->` and `<!-- excerpt end -->`.
 
 ### Date
@@ -82,12 +86,13 @@ key agrees with it or is proposed for removal.
 
 The slug is lowercase, hyphen-separated, short (2 to 6 words), and carries the
 article's main keyword. Draft markers (`draft_`, `wip`, underscores) are gone.
-No existing file in `_posts/` uses the same slug, and the slug is not a source
-path in `_redirects`.
+No existing file in `content/blog/` uses the same slug, and the slug is not a
+source path in `static/_redirects`.
 
 ### Markdown file name
 
-`_posts/YYYY-MM-DD-<slug>.md`, date and slug as settled in step 2.
+`content/blog/YYYY-MM-DD-<slug>.md`, date and slug as settled in step 2, with
+no `draft: true` left in the front matter.
 
 ### Title optimized for SEO
 
@@ -97,20 +102,20 @@ author's voice.
 
 ### Tags
 
-A `tags:` list exists with 3 to 6 lowercase tags. Prefer tags already used in
-`_posts/` (grep the `tags:` lines) over new spellings of the same idea; flag any
+A `taxonomies.tags` list exists with 3 to 6 lowercase tags. Prefer tags already
+used in `content/blog/` (see `/tags/` in a local build) over new spellings of the same idea; flag any
 new tag so the user can confirm it.
 
 ### Meta description
 
 A `description:` exists, is a quoted one-to-two sentence summary, contains the
 main keyword, and is similar in length to the descriptions of the last few
-posts. No placeholder text from `_drafts/_template.md`.
+posts. No placeholder text from `post-templates/post.md`.
 
 ### Full author info
 
-The `author:` key exists in `_data/authors.yml`, and that entry has `name`,
-`image` (the file exists under `img/`), `blurb`, and at least one of `web`,
+The `taxonomies.authors` key exists in `data/authors.yml`, and that entry has
+`name`, `image` (the file exists under `static/img/`), `blurb`, and at least one of `web`,
 `github`, `linkedin`, or `twitter`. If the entry is missing or incomplete,
 propose the addition to `authors.yml` and ask the user for any details you do
 not have; never invent them.
@@ -125,23 +130,26 @@ the article, and it matches what the article delivers.
 Collect every link. For external URLs, request each with
 `curl -sSL -o /dev/null -w '%{http_code}' --max-time 15 <url>` and report
 anything that is not 2xx (some sites reject bots; mark those needs-human). For
-`post_url` and relative `/blog/...` links, confirm the target exists in
-`_posts/`. Flag links to localhost, staging hosts, or `_drafts`.
+`@/blog/...` links, `zola build` checks them; relative `/blog/...` links must
+match a file in `content/blog/`. Flag links to localhost, staging hosts, or
+drafts.
 
 ### Images rendered
 
-Every `img_url` / image path resolves to an existing file, each image has alt
+Every `/img/...` path resolves to an existing file under `static/img/`, each image has alt
 text, and image files live under a folder named after the article. Mark how they
 look as needs-human and point the user at the local build.
 
 ### Code snippets rendered
 
-Code fences are balanced and carry a language tag. Code containing `{{` or `{%`
-is wrapped in `{% raw %}` / `{% endraw %}`, otherwise Liquid eats it.
+Code fences are balanced and carry a language tag. Zola only treats
+`{{ name(...) }}` and `{% name(...) %}` as shortcodes, so most template syntax
+in code is safe; if a snippet does call something that looks like a shortcode,
+`zola build` fails and the snippet needs `{{/*` `*/}}` escaping.
 
 ### Cross-linked to relevant articles
 
-Search `_posts/` by the article's tags and key terms for related articles and
-series parts. Propose specific `{% post_url %}` links at the sentences where
+Search `content/blog/` by the article's tags and key terms for related articles and
+series parts. Propose specific `@/blog/...` links at the sentences where
 they fit. Separately, list older posts that would benefit from linking to this
 one, as an optional follow-up the user can accept or skip.

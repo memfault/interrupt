@@ -1,0 +1,27 @@
+{% import "macros.html" as macros %}<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ config.title }}</title>
+    <link>{{ config.base_url | escape_xml | safe }}/</link>
+    <atom:link href="{{ feed_url | safe }}" rel="self" type="application/rss+xml" />
+    <description>{{ config.description }}</description>
+    <language>en-us</language>
+    <lastBuildDate>{{ last_updated | date(format="%a, %d %b %Y %H:%M:%S %z") }}</lastBuildDate>
+    {% set authors = load_data(path="data/authors.yml") %}
+    {% for page in pages %}
+    <item>
+      <title>{{ page.title }}</title>
+      <link>{{ page.permalink | escape_xml | safe }}</link>
+      <description>{% filter escape_xml %}{{ macros::excerpt_html(page=page) }}<p><a href="{{ page.permalink }}"><strong>Continue reading…</strong></a></p>{% endfilter %}</description>
+      <guid>{{ page.permalink | escape_xml | safe }}</guid>
+      <pubDate>{{ page.date | date(format="%a, %d %b %Y %H:%M:%S %z") }}</pubDate>
+      {% if page.taxonomies.authors %}{% set key = page.taxonomies.authors | first %}{% if authors[key] %}
+      <atom:author>
+        <atom:name>{{ authors[key].name }}</atom:name>
+        {% if authors[key].web %}<atom:uri>{{ authors[key].web | escape_xml | safe }}</atom:uri>{% endif %}
+      </atom:author>
+      {% endif %}{% endif %}
+    </item>
+    {% endfor %}
+  </channel>
+</rss>
