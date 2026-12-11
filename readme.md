@@ -63,12 +63,6 @@ the git hooks:
 $ yarn install
 ```
 
-## Acknowledgements
-
-Interrupt's original design was based on the Emerald theme by
-[Jacopo Rabolini](https://www.jacoporabolini.com/). Emerald is available on
-[Github](https://github.com/KingFelix/emerald).
-
 ---
 
 Interrupt is sponsored and edited by
