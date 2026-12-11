@@ -14,19 +14,11 @@
     ></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <div id="wrap">
-      <!-- Navigation -->
-      {% include menu.html %}
-
       <!-- Top banner -->
       {% include notification-banner.html %}
 
-      <!-- Icon menu -->
-      <a {% if site.reverse == true %}id="nav-menu-left"{% else %}id="nav-menu"{% endif %}>
-        <div id="menu"></div>
-      </a>
-
       <!-- Header -->
-      {% include header-custom.html %}
+      {% include site-header.html %}
 
       <!-- Main content -->
       <div id="container">

@@ -57,8 +57,6 @@ sass:
   style: compressed
 
 # Options
-custom_nav_footer: true
-reverse: false
 
 # Exclude these files from the build
 exclude:

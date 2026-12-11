@@ -33,8 +33,12 @@ layout: split-view
         </div>
     {% endif %}
 
+    {% include share-buttons.html %}
+
     <div id='discourse-comments'></div>
 </article>
+
+{% include newsletter-band.html %}
 <script type="text/javascript">
     DiscourseEmbed = { discourseUrl: 'https://community.memfault.com/',
         discourseEmbedUrl: '{{ page.url | absolute_url }}' };

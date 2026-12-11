@@ -1,216 +1,107 @@
 ---
 layout: homepage
+topics:
+  - { tag: debugging, label: Debugging }
+  - { tag: toolchain, label: Toolchain }
+  - { tag: mcu, label: MCU }
+  - { tag: cortex-m, label: Cortex-M }
+  - { tag: zephyr, label: Zephyr }
+  - { tag: linux, label: Linux }
+  - { tag: better-firmware, label: Better firmware }
+  - { tag: gdb, label: GDB }
+  - { tag: roundup, label: Roundups }
 ---
 
-<div class="home-container">
-    <p>
-        The Interrupt community comprises engineers, hobbyists, and enthusiasts with a shared passion for hardware and firmware development. We come together to share best practices, problem-solve, collaborate on projects, advance the embedded community, and elevate device reliability engineering (DRE).
+{% assign posts = site.posts | sort: "date" | reverse %}
+{% assign featured = nil %}
+{% for post in posts %}
+  {% unless post.tags contains "roundup" %}
+    {% assign featured = post %}
+    {% break %}
+  {% endunless %}
+{% endfor %}
+
+<section class="home-hero">
+  <div class="home-hero__intro">
+    <h1 class="no-anchor">Welcome to the Interrupt Community</h1>
+    <p class="home-hero__lede">
+      Interrupt is a community of engineers, hobbyists, and enthusiasts with a shared passion for hardware and firmware development. We come together to share best practices, problem-solve, collaborate on projects, and advance the embedded community.
     </p>
-
-    <p>
-        The Interrupt Community was created by the founders of Memfault, now part of the <a href="https://nrfcloud.nordicsemi.com/">nRF Cloud</a> team at <a href="https://www.nordicsemi.com/">Nordic Semiconductor</a>.
+    <p class="home-hero__origin">
+      Created by the founders of Memfault, now part of the <a href="https://nrfcloud.nordicsemi.com/">nRF Cloud</a> team at <a href="https://www.nordicsemi.com/">Nordic Semiconductor</a>.
     </p>
+    <div class="home-hero__actions">
+      <a class="site-button site-button--primary site-button--large" href="#recent-articles">Read the latest</a>
+      <a class="site-button site-button--outline site-button--large" href="{{ '/contributing' | relative_url }}">Write for Interrupt</a>
+    </div>
+  </div>
 
-    <ul class="list-of-content">
-        <li>
-            <a href="{{ '/blog' | relative_url }}">
-                <svg class="svg-icon slack">
-                    <use xlink:href="{% img_url main-icons.svg#blog %}"></use>
-                </svg>
-                Blog
-            </a>
-        </li>
-        <li>
-            <a href="{{ '/contributing' | relative_url }}">
-                <svg class="svg-icon slack">
-                    <use xlink:href="{% img_url main-icons.svg#contribute %}"></use>
-                </svg>
-                Contribute
-            </a>
-        </li>
-        <li>
-            <a href="https://community.memfault.com/">
-                <svg class="svg-icon slack">
-                    <use xlink:href="{% img_url main-icons.svg#forum %}"></use>
-                </svg>
-                Forums
-            </a>
-        </li>
-        <li>
-            <a href="https://github.com/memfault/interrupt">
-                <svg class="svg-icon slack">
-                    <use xlink:href="{% img_url social-icons.svg#github %}"></use>
-                </svg>
-                Github
-            </a>
-        </li>
-        <li>
-            <a href="{{ '/jobs' | relative_url }}">
-                <svg class="svg-icon slack" viewbox="0 0 9 9">
-                    <use xlink:href="{% img_url main-icons.svg#briefcase %}"></use>
-                </svg>
-                Jobs
-            </a>
-        </li>
-        <li>
-            <a href="{{ '/events' | relative_url }}">
-                <svg class="svg-icon slack" viewbox="0 0 9 9">
-                    <use xlink:href="{% img_url main-icons.svg#people %}"></use>
-                </svg>
-                Events
-            </a>
-        </li>
-        <li>
-            <a href="https://www.meetup.com/interrupt-memfault-meetup/">
-                <svg class="svg-icon slack">
-                    <use xlink:href="{% img_url main-icons.svg#meetup %}"></use>
-                </svg>
-                Meetup
-            </a>
-        </li>
-        <li>
-            <a href="https://interrupt.memfault.com/slack">
-                <svg class="svg-icon slack">
-                    <use xlink:href="{% img_url social-icons.svg#slack %}"></use>
-                </svg>
-                Slack
-            </a>
-        </li>
-        <li>
-            <a href="https://go.memfault.com/interrupt-subscribe">
-                <svg class="svg-icon slack">
-                    <use xlink:href="{% img_url main-icons.svg#subscribe %}"></use>
-                </svg>
-                Subscribe
-            </a>
-        </li>
-        <li>
-            <a href="{{ 'feed.xml' | absolute_url }}">
-                <svg class="svg-icon slack">
-                    <use xlink:href="{% img_url social-icons.svg#rss %}"></use>
-                </svg>
-                RSS
-            </a>
-        </li>
-        <li>
-            <a href="{{ '/tags' | relative_url }}">
-                <svg class="svg-icon slack" viewbox="0 0 448 512">
-                    <use xlink:href="{% img_url main-icons.svg#tag %}"></use>
-                </svg>
-                Tags
-            </a>
-        </li>
-        <li>
-            <a href="https://nrfcloud.nordicsemi.com/coredump-sessions/">
-                <svg class="svg-icon slack" viewbox="0 0 448 512">
-                    <use xlink:href="{% img_url main-icons.svg#webinar %}"></use>
-                </svg>
-                Coredump Sessions
-            </a>
-        </li>
-    </ul>
+  {% if featured %}
+  {% assign author = site.data.authors[featured.author] %}
+  <a class="home-featured" href="{{ featured.url | relative_url }}">
+    <span class="eyebrow">Latest article</span>
+    <span class="home-featured__title">{{ featured.title }}</span>
+    <span class="home-featured__excerpt">{{ featured.excerpt | strip_html | truncatewords: 32 }}</span>
+    <span class="home-featured__meta">{% if author %}{{ author.name }} · {% endif %}<time datetime="{{ featured.date | date_to_xmlschema }}">{{ featured.date | date: "%d %b %Y" }}</time></span>
+    <span class="home-tags">
+      {% for tag in featured.tags limit: 3 %}<span class="home-tag">{{ tag }}</span>{% endfor %}
+    </span>
+  </a>
+  {% endif %}
+</section>
 
-    <h2 class="home-header-2" id="latest-blog-posts">
-        <a href="{{ '/' | relative_url }}#latest-blog-posts">
-            Latest Blog Posts
-        </a>
-    </h2>
-    <ul id="posts">
-        {% assign maxPost = 5 %}
-        {% assign counter = 0 %}
-        {% assign posts = site.posts | sort:"date" | reverse %}
+<section class="home-section">
+  <nav class="home-topics" aria-label="Topics">
+    <span class="eyebrow">Topics</span>
+    {% for topic in page.topics %}
+      {% assign count = site.tags[topic.tag] | size %}
+      <a class="home-topic" href="{{ '/tag/' | append: topic.tag | append: '/' | relative_url }}">{{ topic.label }}<span class="home-topic__count">{{ count }}</span></a>
+    {% endfor %}
+  </nav>
+</section>
 
-        {% for post in posts %}
-            <li class="post">
-                {% if post.image and post.image != '/img/interrupt-cover-1200px.png' %}
-                <div class="post-image">
-                    <a href="{{ post.url | relative_url }}">
-                        <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
-                    </a>
-                </div>
-                {% endif %}
-                <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-                <div class="by-line">
-                    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time>
-                    {% assign author = site.data.authors[post.author] %}
-                    {% assign author_key = post.author %}
-                    {% if author %}
-                        <span>by <a href="{{ '/authors/' | append:author_key | relative_url }}">{{ author.name }}</a></span>
-                    {% endif %}
-                </div>
-                <p>{{ post.excerpt }}</p>
-            </li>
+<section class="home-section home-recent" id="recent-articles">
+  <h2 class="home-section__title no-anchor">Recent articles</h2>
+  <ul class="home-list">
+    {% assign shown = 0 %}
+    {% for post in posts %}
+      {% if featured and post.url == featured.url %}{% continue %}{% endif %}
+      {% assign author = site.data.authors[post.author] %}
+      {% assign author_key = post.author %}
+      <li class="home-list__item">
+        <time class="home-list__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
+        <div class="home-list__body">
+          <a class="home-list__title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <p class="home-list__excerpt">{{ post.excerpt | strip_html | truncatewords: 40 }}</p>
+          <div class="home-list__meta">
+            {% if author %}<a class="home-list__author" href="{{ '/authors/' | append: author_key | relative_url }}">{{ author.name }}</a>{% endif %}
+            <span class="home-tags">
+              {% for tag in post.tags limit: 3 %}<a class="home-tag" href="{{ '/tag/' | append: tag | append: '/' | relative_url }}">{{ tag }}</a>{% endfor %}
+            </span>
+          </div>
+        </div>
+      </li>
+      {% assign shown = shown | plus: 1 %}
+      {% if shown == 5 %}{% break %}{% endif %}
+    {% endfor %}
+  </ul>
+  <a class="home-more" href="{{ '/blog' | relative_url }}">Browse all {{ site.posts.size }} articles ↗</a>
+</section>
 
-            {% assign counter = counter | plus: 1 %}
-            {% if counter == maxPost %}
-                {% break %} {% comment %}exit the for loop{% endcomment %}
-            {% endif %}
+<section class="home-section home-popular" id="top-blog-posts">
+  <h2 class="home-section__title no-anchor">Most read</h2>
+  <ul class="home-popular__list">
+    {% assign top_posts = "" | split: "" %}
+    {% for post in site.posts %}
+      {% assign post_filename = post.path | split: "/" | last | split: "." | first %}
+      {% if site.data.top_posts.posts contains post_filename %}
+        {% assign top_posts = top_posts | push: post %}
+      {% endif %}
+    {% endfor %}
+    {% for post in top_posts limit: 6 %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
 
-        {% endfor %}
-
-    </ul>
-    <a href="{{ '/blog' | relative_url }}" class="home-show-more">
-        View all posts
-        <img class="chevron-icon" src="{% img_url chevron-right-white.svg %}" />
-    </a>
-
-        <h2 class="home-header-2" id="top-blog-posts">
-        <a href="{{ '/' | relative_url }}#top-blog-posts">
-            Top Blog Posts
-        </a>
-    </h2>
-    <ul id="posts">
-        {% assign top_posts = "" | split: "" %}
-        {% for post in site.posts %}
-            {% assign post_filename = post.path | split: "/" | last | split: "." | first %}
-            {% if site.data.top_posts.posts contains post_filename %}
-                {% assign top_posts = top_posts | push: post %}
-            {% endif %}
-        {% endfor %}
-        {% assign top_posts = top_posts | limit: 6 %}
-        {% for post in top_posts %}
-            <li class="post">
-                {% if post.image and post.image != '/img/interrupt-cover-1200px.png' %}
-                <div class="post-image">
-                    <a href="{{ post.url | relative_url }}">
-                        <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
-                    </a>
-                </div>
-                {% endif %}
-                <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-                <div class="by-line">
-                    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time>
-                    {% assign author = site.data.authors[post.author] %}
-                    {% assign author_key = post.author %}
-                    {% if author %}
-                        <span>by <a href="{{ '/authors/' | append:author_key | relative_url }}">{{ author.name }}</a></span>
-                    {% endif %}
-                </div>
-                <p>{{ post.excerpt }}</p>
-            </li>
-        {% endfor %}
-    </ul>
-
-    <a href="{{ '/blog' | relative_url }}" class="home-show-more">
-        View all posts
-        <img class="chevron-icon" src="{% img_url chevron-right-white.svg %}" />
-    </a>
-
-    <h2 class="home-header-2" id="about-nrf-cloud">
-        About nRF Cloud
-    </h2>
-    <p>
-        {% include themed-img.html light="nrf-cloud.svg" dark="nrf-cloud-on-dark.svg" alt="nRF Cloud" class="nrf-icon home-about-logo" %}
-    </p>
-    <p>
-        François Baldassari, Chris Coleman, and Tyler Hoffman founded Memfault in 2018 with the help of colleagues from Pebble, to bring the efficiencies of software development to hardware teams through cloud-based debugging, monitoring, and updating of connected devices. Memfault is now part of the nRF Cloud team at Nordic Semiconductor, where it powers device observability in nRF Cloud.
-        <a href="https://nrfcloud.nordicsemi.com/">
-            Explore nRF Cloud
-            <svg class="svg-icon slack">
-                <use xlink:href="{% img_url main-icons.svg#arrow-right %}"></use>
-            </svg>
-        </a>
-    </p>
-
-    {% include social-buttons.html %}
-</div>
+{% include newsletter-band.html %}

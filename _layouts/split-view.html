@@ -4,49 +4,31 @@
 {% include head.html %}
 
 <body>
-	<div id="wrap">
+  <div id="wrap">
 
-	  	<!-- Navigation -->
-	  	{% include menu.html %}
+    <!-- Top banner -->
+    {% include notification-banner.html %}
 
-      <!-- Top banner -->
-		{% include notification-banner.html %}
-
-    <!-- Icon menu -->
-	  <a {% if site.reverse == true %}id="nav-menu-left"{% else %}id="nav-menu"{% endif %}>
-	  	<div id="menu"></div>
-	  </a>
-
-      <!-- Header -->
-      {% include header-custom.html %}
+    <!-- Header -->
+    {% include site-header.html %}
 
     <!-- Main content -->
-	  <div id="split-container-wrapper">
-      <div id="split-container">
-        <main>
+    <div id="container">
+      <main>
 
-          {{ content }}
+        {{ content }}
 
-        </main>
-        <aside>
-          {% include search.html %}
-          {% include subscribe.html %}
-          {% include posts-nav.html %}
-          {% include by-nordic-semiconductor.html %}
-          {% include share-buttons.html %}
-        </aside>
-      </div>
+      </main>
 
-        <!-- Pagination links -->
-        {% include pagination.html %}
-
+      <!-- Pagination links -->
+      {% include pagination.html %}
     </div>
 
-        <!-- Footer -->
-        {% include footer.html %}
+    <!-- Footer -->
+    {% include footer.html %}
 
-        <!-- Script -->
-        {% include script.html %}
+    <!-- Script -->
+    {% include script.html %}
 
   </div>
 </body>

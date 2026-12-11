@@ -4,37 +4,14 @@
 
   <body>
     <div id="wrap">
-      <!-- Navigation -->
-      {% include menu.html %}
-
       <!-- Top banner -->
       {% include notification-banner.html %}
 
-      <!-- Icon menu -->
-      <a {% if site.reverse == true %}id="nav-menu-left"{% else %}id="nav-menu"{% endif %}>
-        <div id="menu"></div>
-      </a>
-
-      <div id="header">
-        <img class="logo" src="{% img_url interrupt-logo.svg %}" alt="Interrupt Logo" />
-        <h1 class="header">Interrupt</h1>
-        <h3 class="header">by <a href="https://www.nordicsemi.com/">Nordic Semiconductor</a></h3>
-      </div>
+      <!-- Header -->
+      {% include site-header.html %}
 
       <!-- Main content -->
-      <div id="split-container-wrapper" class="home-split-container">
-        <div id="split-container">
-          <main>{{ content }}</main>
-          <aside>
-            {% include search.html %} {% include subscribe.html %} {% include
-            posts-nav.html %} {% include by-nordic-semiconductor.html %} {% include
-            share-buttons.html %}
-          </aside>
-        </div>
-
-        <!-- Pagination links -->
-        {% include pagination.html %}
-      </div>
+      <main class="home">{{ content }}</main>
 
       <!-- Footer -->
       {% include footer.html %}

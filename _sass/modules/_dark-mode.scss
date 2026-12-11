@@ -6,7 +6,6 @@ $dm-surface: color.adjust($dm-bg, $lightness: 5%);
 $dm-text: #D9E1E2;                   // Nordic Grey Light
 $dm-link: #6AD1E3;                   // Nordic Sky
 $dm-link-hover: #C3EDF4;
-$dm-chrome-text: #000000;            // text on the Nordic Blue nav and footer
 
 // Dark mode styles.
 // Applied when data-theme="dark" is set on <html>, or when the user's
@@ -146,33 +145,119 @@ $dm-chrome-text: #000000;            // text on the Nordic Blue nav and footer
     color: rgba($dm-text, 0.7) !important;
   }
 
-  .home-container .home-header-2 a,
-  .home-container .list-of-content .svg-icon {
+  // Masthead header, home page and footer
+  .site-header {
+    background-color: $dm-bg;
+    border-bottom-color: rgba($dm-text, 0.18);
+  }
+
+  .site-brand,
+  .site-brand:hover,
+  .site-nav a,
+  .home-list__author,
+  .home-topic,
+  .home-featured,
+  .home-featured:hover {
     color: $dm-text;
   }
 
-  // Nav sidebar and footer keep Nordic Blue with black text in dark mode
-  footer a {
-    color: $dm-chrome-text;
-    &:hover,
-    &:focus {
-      color: color.adjust($dm-chrome-text, $lightness: 20%);
-    }
+  .site-nav a[aria-current="page"] {
+    border-bottom-color: $dm-link;
+  }
+
+  .site-nav a:hover,
+  .site-nav a:focus,
+  .home-topic:hover,
+  .home-list__title:hover,
+  .home-featured:hover .home-featured__title {
+    color: $dm-link;
+  }
+
+  .site-nav {
+    border-top-color: rgba($dm-text, 0.18);
+  }
+
+  .site-search input {
+    background-color: $dm-surface;
+    color: $dm-text;
+    border-color: rgba($dm-text, 0.35);
+  }
+
+  .site-search input::placeholder {
+    color: rgba($dm-text, 0.7);
+  }
+
+  .site-icon-button {
+    color: $dm-text;
+    border-color: rgba($dm-text, 0.35);
+  }
+
+  .site-button--primary {
+    background-color: $dm-link;
+    color: $dm-bg;
+  }
+
+  .site-button--primary:hover,
+  .site-button--primary:focus {
+    background-color: $dm-link-hover;
+    color: $dm-bg;
+  }
+
+  .site-button--outline {
+    border-color: $dm-link;
+    color: $dm-link;
+  }
+
+  .home-featured,
+  .home-tag {
+    background-color: $dm-surface;
+  }
+
+  .home-featured .home-tag {
+    background-color: $dm-bg;
+  }
+
+  .home-featured__title {
+    color: $dm-link;
+  }
+
+  .home-tag {
+    color: $dm-text;
+  }
+
+  .home-topics,
+  .home-list__item,
+  ul.home-popular__list li {
+    border-color: rgba($dm-text, 0.18);
+  }
+
+  .home-topic {
+    border-color: rgba($dm-text, 0.35);
+  }
+
+  .site-footer {
+    border-top: 1px solid rgba($dm-text, 0.18);
+  }
+
+  // The newsletter band keeps its Blueslate panel; undo the generic dark
+  // HubSpot input colours inside it.
+  .newsletter-band .hbspt-form .hs-input {
+    background-color: #ffffff !important;
+    color: $dm-bg !important;
+    border-color: transparent !important;
+  }
+
+  .newsletter-band .hbspt-form .hs_email label {
+    color: #ffffff !important;
   }
 
   // Blueslate buttons and tags would vanish on Dark Grey, so use Sky
   .hbspt-form .hs-button,
-  .home-show-more,
   .page-item,
   .job-post-btn {
     background-color: $dm-link;
     border-color: $dm-link;
     color: $dm-bg;
-  }
-
-  // The chevron is a white SVG; make it dark on the Sky button
-  .home-show-more img {
-    filter: brightness(0);
   }
 
   .post-tag {
@@ -222,47 +307,7 @@ html[data-theme="light"] .theme-dark-only {
   }
 }
 
-// Theme toggle button — lives in the nav sidebar footer
-#nav footer #theme-toggle,
-#nav-left footer #theme-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: rgba($dm-chrome-text, 0.85);
-  font-size: 0.95em;
-  padding: 4px 0;
-  margin: 0 auto;
-
-  &:hover {
-    color: $dm-chrome-text;
-  }
-
-  i {
-    font-size: 1.1em;
-    pointer-events: none;
-  }
-}
-
-#theme-toggle {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 2px 6px;
-  font-size: 1.05em;
-  color: inherit;
-  vertical-align: middle;
-  border-radius: 4px;
-  line-height: 1;
-
-  &:hover {
-    opacity: 0.7;
-  }
-
-  i {
-    font-size: 1em;
-    pointer-events: none;
-  }
+// Theme toggle button — lives in the site header (see modules/_masthead.scss)
+#theme-toggle i {
+  pointer-events: none;
 }
