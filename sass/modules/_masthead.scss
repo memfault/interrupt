@@ -150,8 +150,9 @@ $border-default: $nordic-grey-light;
 }
 
 .site-brand__logo {
-  width: 36px;
-  height: 36px;
+  // Matches the footprint of the 42px dark-mode mark
+  width: 44px;
+  height: 44px;
   margin: 0;
   border-radius: 0;
 }
@@ -287,6 +288,11 @@ $border-default: $nordic-grey-light;
   }
 
   .site-icon-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .site-brand__logo:not(.site-brand__logo--dark) {
     width: 40px;
     height: 40px;
   }
