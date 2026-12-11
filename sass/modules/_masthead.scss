@@ -413,15 +413,41 @@ $border-default: $nordic-grey-light;
 
 .home-topics {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  padding: 20px 0;
-  border-top: 1px solid $border-default;
-  border-bottom: 1px solid $border-default;
+  gap: 18px;
+  padding: 8px 0;
 
   .eyebrow {
-    margin-right: 8px;
+    flex: none;
+  }
+}
+
+// Exactly one row of chips; the rest wrap onto a clipped second row.
+.home-topics__list {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  height: 36px;
+  overflow: hidden;
+}
+
+.home-topics__more {
+  flex: none;
+  font-family: 'CircularStd', sans-serif;
+  font-size: 15px;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus {
+    color: $nordic-lake;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-topics .eyebrow {
+    display: none;
   }
 }
 
@@ -755,12 +781,11 @@ ul.home-popular__list {
 .site-footer__legal {
   max-width: $masthead-max;
   margin: 0 auto;
-  padding: 20px $masthead-gutter 32px;
-  border-top: 1px solid $border-default;
+  padding: 0 $masthead-gutter 32px;
   font-size: 14px;
 
   @media (max-width: 640px) {
-    padding: 20px 16px 28px;
+    padding: 0 16px 28px;
   }
 }
 

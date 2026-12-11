@@ -45,12 +45,16 @@
   <section class="home-section">
     <nav class="home-topics" aria-label="Topics">
       <span class="eyebrow">Topics</span>
-      {% for topic in section.extra.topics %}
-        {% set term = get_taxonomy_term(kind="tags", term=topic.tag, required=false) %}
-        {% if term %}
-        <a class="home-topic" href="{{ term.permalink }}">{{ topic.label }}<span class="home-topic__count">{{ term.page_count }}</span></a>
-        {% endif %}
-      {% endfor %}
+      {# One line only: chips that don't fit wrap onto a hidden second line. #}
+      <div class="home-topics__list">
+        {% for topic in section.extra.topics %}
+          {% set term = get_taxonomy_term(kind="tags", term=topic.tag, required=false) %}
+          {% if term %}
+          <a class="home-topic" href="{{ term.permalink }}">{{ topic.label }}<span class="home-topic__count">{{ term.page_count }}</span></a>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <a class="home-topics__more" href="{{ get_url(path='tags') }}/">More topics →</a>
     </nav>
   </section>
 
