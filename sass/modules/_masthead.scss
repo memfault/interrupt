@@ -646,6 +646,19 @@ ul.home-popular__list {
   }
 }
 
+.newsletter-band__recaptcha {
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(#ffffff, 0.85);
+
+  a {
+    color: #ffffff;
+    font-weight: 400;
+    text-decoration: underline;
+  }
+}
+
 .newsletter-band__copy {
   flex: 1 1 360px;
   min-width: 0;
@@ -662,10 +675,6 @@ ul.home-popular__list {
       flex-wrap: wrap;
       align-items: flex-end;
       gap: 12px;
-    }
-
-    .hs_email {
-      flex: 1 1 220px;
     }
 
     label {
@@ -711,6 +720,37 @@ ul.home-popular__list {
 
     .actions {
       margin: 0;
+    }
+
+    // Invisible reCAPTCHA: keep it in the page so the check still runs on
+    // submit, but out of the layout. The notice text below the form replaces it.
+    form {
+      position: relative;
+    }
+
+    .hs_recaptcha {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      visibility: hidden;
+    }
+
+    // HubSpot's own "Subscribe" heading repeats the band's copy on the left.
+    // Hide its wrapper (and the hidden checkbox field) so neither takes a gap.
+    form > div:has(> .hs-richtext),
+    .hs-richtext,
+    .hs-fieldtype-booleancheckbox {
+      display: none;
+    }
+
+    .hs_email {
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+
+    .hs_submit {
+      flex: none;
     }
 
     .hs-button {
