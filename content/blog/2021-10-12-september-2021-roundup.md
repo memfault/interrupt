@@ -15,7 +15,7 @@ September.
 <!-- excerpt end -->
 
 We hope you enjoy these links, and we look forward to hearing what you've been
-reading in the comments or [on the Interrupt Slack](https://interrupt.memfault.com/slack).
+reading in the comments or [on the Interrupt Slack](https://interrupt.nordicsemi.com/slack).
 
 ## Articles & Learning {#articles--learning}
 

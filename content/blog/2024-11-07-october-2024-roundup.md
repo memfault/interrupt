@@ -16,7 +16,7 @@ October.
 <!-- excerpt end -->
 
 What have you been reading? Share in the comments or
-[on the Interrupt Slack](https://interrupt.memfault.com/slack).
+[on the Interrupt Slack](https://interrupt.nordicsemi.com/slack).
 
 ## Articles & Learning {#articles--learning}
 

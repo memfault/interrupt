@@ -7,7 +7,7 @@
 
 Interrupt is a community for embedded software makers and professionals alike.
 
-- [Interrupt Slack Channel](https://interrupt.memfault.com/slack)
+- [Interrupt Slack Channel](https://interrupt.nordicsemi.com/slack)
 - [Interrupt Discourse](https://community.memfault.com/)
 
 ## Contributing
