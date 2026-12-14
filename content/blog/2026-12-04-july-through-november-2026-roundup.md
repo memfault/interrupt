@@ -1,13 +1,11 @@
 ---
 title: What we've been reading this Fall (2026)
-description:
-  Here are the articles, videos, tools, and announcements we've been excited
-  about in July through November 2026.
+description: Here are the articles, videos, tools, and announcements we've been excited about in July through November 2026.
 taxonomies:
   tags:
-    - roundup
+  - roundup
   authors:
-    - gminn
+  - gminn
 ---
 
 <!-- excerpt start -->
@@ -18,7 +16,7 @@ that we've been excited about since last time.
 <!-- excerpt end -->
 
 What have you been reading? Share in the comments or
-[on the Interrupt Slack](https://interrupt.nordicsemi.com/slack).
+[on the Interrupt Slack](https://interrupt.memfault.com/slack).
 
 ## Articles & Learning {#articles--learning}
 
@@ -66,7 +64,9 @@ What have you been reading? Share in the comments or
 Check out the latest articles since our last roundup (lots of love for Embedded
 Linux this fall!):
 
-- [A Practical Guide to Embedded Linux Logging](@/blog/2026-08-13-linux-logging.md)
-  by [Grace Henderson](https://interrupt.memfault.com/authors/grace/)
-- [Real-Time Video on Embedded Linux Cameras with WebRTC](@/blog/2026-11-20-real-time-video-webrtc.md)
-  by [Jake G. Wood](https://interrupt.memfault.com/authors/jakegwood/)
+- [A Practical Guide to Embedded Linux
+  Logging](@/blog/2026-08-13-linux-logging.md) by
+  [Grace Henderson](https://interrupt.memfault.com/authors/grace/)
+- [Real-Time Video on Embedded Linux Cameras with
+  WebRTC](@/blog/2026-11-20-real-time-video-webrtc.md) by
+  [Jake G. Wood](https://interrupt.memfault.com/authors/jakegwood/)

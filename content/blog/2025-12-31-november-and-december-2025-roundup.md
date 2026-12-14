@@ -1,13 +1,11 @@
 ---
 title: What we've been reading in November & December (2025)
-description:
-  Here are the articles, videos, and announcements we've been excited about to
-  close out 2025.
+description: Here are the articles, videos, and announcements we've been excited about to close out 2025.
 taxonomies:
   tags:
-    - roundup
+  - roundup
   authors:
-    - gminn
+  - gminn
 ---
 
 <!-- excerpt start -->
@@ -22,7 +20,7 @@ readers like you in the embedded community that keep pushing the space forward.
 <!-- excerpt end -->
 
 What have you been reading? Share in the comments or
-[on the Interrupt Slack](https://interrupt.nordicsemi.com/slack).
+[on the Interrupt Slack](https://interrupt.memfault.com/slack).
 
 ## Articles & Learnings {#articles--learnings}
 
