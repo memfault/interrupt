@@ -581,7 +581,7 @@ you'll be able to root cause issues more quickly than before.
 
 I'd love to hear about any other strategies that you all take to surface bugs
 that are hidden in your firmware! Come find me in the
-[Interrupt Slack](https://interrupt.memfault.com/slack).
+[Interrupt Slack](https://interrupt.nordicsemi.com/slack).
 
 > Interested in learning more offensive and defensive programming best practices? Register for our [webinar on February 24, 2022](https://hubs.la/Q013SXmN0).
 

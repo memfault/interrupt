@@ -1336,7 +1336,7 @@ With major semiconductor companies shipping MCUboot ports as part of their SDKs,
 
 If you have used MCUboot before, I'd be especially curious to hear what your experiences have been, what configuration flags you have found most useful, and what else you would have mentioned in a post about it!
 
-Either way, looking forward to hearing your thoughts in the discussion area below or [on the Interrupt Slack](https://interrupt.memfault.com/slack).
+Either way, looking forward to hearing your thoughts in the discussion area below or [on the Interrupt Slack](https://interrupt.nordicsemi.com/slack).
 
 
 ## Further Reading {.no_toc}

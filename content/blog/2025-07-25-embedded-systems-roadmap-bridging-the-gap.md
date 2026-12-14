@@ -284,7 +284,7 @@ perspectives and accelerates progress in ways you cannot achieve alone.
 ### Knowledge Sharing
 
 - **Engage with the Community:** Participate in specialized forums like the
-  [Interrupt Slack community](https://interrupt.memfault.com/slack) or other
+  [Interrupt Slack community](https://interrupt.nordicsemi.com/slack) or other
   active online groups. These platforms offer real-time problem-solving and
   expose you to diverse approaches from practitioners worldwide.
 
