@@ -1,13 +1,16 @@
 ---
-title: 'Embedded Systems Roadmap: Bridging the Gap'
-description: Discover the story behind this embedded systems roadmap—a structured learning path for hardware and software engineers. It guides you in selecting resources, boosting career growth, and staying current with industry trends.
+title: "Embedded Systems Roadmap: Bridging the Gap"
+description:
+  Discover the story behind this embedded systems roadmap—a structured learning
+  path for hardware and software engineers. It guides you in selecting
+  resources, boosting career growth, and staying current with industry trends.
 taxonomies:
   tags:
-  - embedded
-  - mcu
-  - career
+    - embedded
+    - mcu
+    - career
   authors:
-  - meysam
+    - meysam
 ---
 
 It was around mid-2023 that I realized, despite working as a developer in the
@@ -284,7 +287,7 @@ perspectives and accelerates progress in ways you cannot achieve alone.
 ### Knowledge Sharing
 
 - **Engage with the Community:** Participate in specialized forums like the
-  [Interrupt Slack community](https://interrupt.memfault.com/slack) or other
+  [Interrupt Slack community](https://interrupt.nordicsemi.com/slack) or other
   active online groups. These platforms offer real-time problem-solving and
   expose you to diverse approaches from practitioners worldwide.
 

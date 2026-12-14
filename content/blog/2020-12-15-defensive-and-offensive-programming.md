@@ -1,11 +1,13 @@
 ---
 title: Defensive Programming - Friend or Foe?
-description: Embedded systems can benefit from defensive and offensive programming with the use of asserts, timeouts, and watchdogs.
+description:
+  Embedded systems can benefit from defensive and offensive programming with the
+  use of asserts, timeouts, and watchdogs.
 taxonomies:
   tags:
-  - best-practices
+    - best-practices
   authors:
-  - tyler
+    - tyler
 extra:
   image: img/defensive-and-offensive-programming/cover.png
 ---
@@ -46,7 +48,8 @@ track down those 1 in 1,000-hour bugs, efficiently root cause them, and keep
 your end-users happy. And, as a bonus, keep your sanity.
 
 > To learn more about offensive and defensive programming best practices and ask
-> me questions live, register for our [webinar on February 24, 2022](https://hubs.la/Q013SXmN0).
+> me questions live, register for our
+> [webinar on February 24, 2022](https://hubs.la/Q013SXmN0).
 
 {{ newsletter() }}
 
@@ -143,17 +146,17 @@ reproduce or never be found.
 
 Offensive programming can take many forms inside of software, but the most
 common way is to use
-[assertions](@/blog/2019-11-05-asserts-in-embedded-systems.md) liberally
-and creatively against developer errors and system state behavior.
+[assertions](@/blog/2019-11-05-asserts-in-embedded-systems.md) liberally and
+creatively against developer errors and system state behavior.
 
 Let's run through a few hypothetical situations and how you could use offensive
 programming. If your embedded system is experiencing:
 
 - **Performance issues** - such as the GUI freezing or slow response times to
   button presses, you can use
-  [watchdogs](@/blog/2020-02-18-firmware-watchdog-best-practices.md) or
-  timers and assertions to crash the system when the system stalls so that a
-  developer can figure out what exactly was consuming CPU time.
+  [watchdogs](@/blog/2020-02-18-firmware-watchdog-best-practices.md) or timers
+  and assertions to crash the system when the system stalls so that a developer
+  can figure out what exactly was consuming CPU time.
 - **Memory issues** - such as high stack usage, no free heap memory, or
   excessive fragmentation, trigger a crash of the system when these states are
   detected and capture the relevant parts for analysis by a developer to figure
@@ -164,8 +167,8 @@ programming. If your embedded system is experiencing:
   a `mutex_lock` and `queue_put`. Setting a low timeout will cause the system to
   crash if the operation did not succeed in the allotted time, again allowing a
   developer to further inspect what was the root issue. You can also choose to
-  spin indefinitely and have the watchdog [clean
-  up](@/blog/2020-02-18-firmware-watchdog-best-practices.md).
+  spin indefinitely and have the watchdog
+  [clean up](@/blog/2020-02-18-firmware-watchdog-best-practices.md).
 
 This is just scratching the surface of offensive programming techniques, but I
 hope you now have an idea of what this article is all about!
@@ -295,9 +298,8 @@ void critical_event(void) {
 ```
 
 To help with the debugging process of a queue full, I highly suggest writing a
-[Python GDB
-script](@/blog/2019-07-02-automate-debugging-with-gdb-python-api.md) to
-dump the contents of the queue. Then, when the system is halted or you have a
+[Python GDB script](@/blog/2019-07-02-automate-debugging-with-gdb-python-api.md)
+to dump the contents of the queue. Then, when the system is halted or you have a
 core dump allowing you to find out what events were consuming the majority of
 the space in the queue!
 
@@ -333,8 +335,8 @@ out. The worst part about these issues is that they often aren't brought to
 developers' attention until it's too late.
 
 To help catch these issues before pushing firmware to external users, you can
-create and configure your [task
-watchdogs](@/blog/2020-02-18-firmware-watchdog-best-practices.md#adding-a-task-watchdog)
+create and configure your
+[task watchdogs](@/blog/2020-02-18-firmware-watchdog-best-practices.md#adding-a-task-watchdog)
 to be more aggressive, set up timers to assert after a few seconds during
 potentially long operations, and make sure to set timeouts on your threading
 system calls.
@@ -353,8 +355,8 @@ void timing_sensitive_task(void) {
 }
 ```
 
-Or, if a [task
-watchdog](@/blog/2020-02-18-firmware-watchdog-best-practices.md#adding-a-task-watchdog)
+Or, if a
+[task watchdog](@/blog/2020-02-18-firmware-watchdog-best-practices.md#adding-a-task-watchdog)
 is configured to detect stalls, you can just wait indefinitely!
 
 ```c
@@ -581,9 +583,11 @@ you'll be able to root cause issues more quickly than before.
 
 I'd love to hear about any other strategies that you all take to surface bugs
 that are hidden in your firmware! Come find me in the
-[Interrupt Slack](https://interrupt.memfault.com/slack).
+[Interrupt Slack](https://interrupt.nordicsemi.com/slack).
 
-> Interested in learning more offensive and defensive programming best practices? Register for our [webinar on February 24, 2022](https://hubs.la/Q013SXmN0).
+> Interested in learning more offensive and defensive programming best
+> practices? Register for our
+> [webinar on February 24, 2022](https://hubs.la/Q013SXmN0).
 
 <!-- Interrupt Keep START -->
 
@@ -592,7 +596,6 @@ that are hidden in your firmware! Come find me in the
 {{ submit_pr() }}
 
 <!-- Interrupt Keep END -->
-
 
 ## References {.no_toc}
 

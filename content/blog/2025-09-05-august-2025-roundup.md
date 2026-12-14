@@ -1,11 +1,13 @@
 ---
 title: What we've been reading in August (2025)
-description: Here are the articles, videos, and tools we've been excited about in August 2025.
+description:
+  Here are the articles, videos, and tools we've been excited about in August
+  2025.
 taxonomies:
   tags:
-  - roundup
+    - roundup
   authors:
-  - gminn
+    - gminn
 ---
 
 <!-- excerpt start -->
@@ -16,7 +18,7 @@ August.
 <!-- excerpt end -->
 
 What have you been reading? Share in the comments or
-[on the Interrupt Slack](https://interrupt.memfault.com/slack).
+[on the Interrupt Slack](https://interrupt.nordicsemi.com/slack).
 
 ## Articles & Learnings {#articles--learnings}
 

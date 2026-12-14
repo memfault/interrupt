@@ -1,11 +1,13 @@
 ---
 title: What we've been reading in February (2025)
-description: Here are the articles, videos, and tools we've been excited about in February 2025.
+description:
+  Here are the articles, videos, and tools we've been excited about in February
+  2025.
 taxonomies:
   tags:
-  - roundup
+    - roundup
   authors:
-  - gminn
+    - gminn
 ---
 
 <!-- excerpt start -->
@@ -16,7 +18,7 @@ February.
 <!-- excerpt end -->
 
 What have you been reading? Share in the comments or
-[on the Interrupt Slack](https://interrupt.memfault.com/slack).
+[on the Interrupt Slack](https://interrupt.nordicsemi.com/slack).
 
 ## Articles & Learning {#articles--learning}
 
@@ -106,7 +108,6 @@ What have you been reading? Share in the comments or
   offensive programming can help you track down elusive firmware bugs, improve
   security, and debug efficiently in production. Memfault will also hold demos
   at the Zephyr Booth (#4-170) - come say hi! Demo schedule:
-
   - Tuesday, March 11, 12:00 - 15:00
   - Wednesday, March 12, 15:00 - 18:00
   - Thursday, March 13, 9:00 - 12:00

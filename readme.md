@@ -7,7 +7,7 @@
 
 Interrupt is a community for embedded software makers and professionals alike.
 
-- [Interrupt Slack Channel](https://interrupt.memfault.com/slack)
+- [Interrupt Slack Channel](https://interrupt.nordicsemi.com/slack)
 - [Interrupt Discourse](https://community.memfault.com/)
 
 ## Contributing
@@ -37,8 +37,8 @@ other dependencies.
    $ zola serve --drafts
    ```
 
-   The site is at [http://127.0.0.1:1111](http://127.0.0.1:1111) and reloads
-   as you edit.
+   The site is at [http://127.0.0.1:1111](http://127.0.0.1:1111) and reloads as
+   you edit.
 
 `zola build` writes the site to `public/` and fails on broken internal links,
 including links to headings in other posts.
@@ -56,8 +56,8 @@ including links to headings in other posts.
 ### Linters
 
 Optionally, to run the linters, you'll need `yarn` (easy way is via
-[`volta`](https://volta.sh/)). Install the dependencies, which also installs
-the git hooks:
+[`volta`](https://volta.sh/)). Install the dependencies, which also installs the
+git hooks:
 
 ```bash
 $ yarn install

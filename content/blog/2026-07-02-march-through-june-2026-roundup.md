@@ -1,11 +1,13 @@
 ---
 title: What we've been reading this Spring/Early Summer (2026)
-description:  Here are the articles, videos, tools, and announcements we've been excited about in March through June 2026.
+description:
+   Here are the articles, videos, tools, and announcements we've been excited
+  about in March through June 2026.
 taxonomies:
   tags:
-  - roundup
+    - roundup
   authors:
-  - gminn
+    - gminn
 ---
 
 <!-- excerpt start -->
@@ -16,7 +18,7 @@ announcements that we've been excited about since last time.
 <!-- excerpt end -->
 
 What have you been reading? Share in the comments or
-[on the Interrupt Slack](https://interrupt.memfault.com/slack).
+[on the Interrupt Slack](https://interrupt.nordicsemi.com/slack).
 
 ## Articles & Learning {#articles--learning}
 
