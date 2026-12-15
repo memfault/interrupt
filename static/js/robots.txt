@@ -1,4 +1,4 @@
-Sitemap: https://interrupt.memfault.com/sitemap.xml
+Sitemap: https://interrupt.nordicsemi.com/sitemap.xml
 
 User-agent: *
 Allow: /

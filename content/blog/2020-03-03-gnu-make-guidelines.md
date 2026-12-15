@@ -856,7 +856,7 @@ times), this tool can be useful:
 
 Check out the tips here for compilation-related performance improvements:
 
-[https://interrupt.memfault.com/blog/improving-compilation-times-c-cpp-projects](@/blog/2020-02-11-improving-compilation-times-c-cpp-projects.md)
+[https://interrupt.nordicsemi.com/blog/improving-compilation-times-c-cpp-projects](@/blog/2020-02-11-improving-compilation-times-c-cpp-projects.md)
 
 ### Using a Verbose Flag
 

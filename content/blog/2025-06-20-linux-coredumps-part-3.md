@@ -64,7 +64,7 @@ a single Linux program can execute not only the code in main binary but any
 dynamically linked code that might be used as well. To do this, debuggers
 typically use a combination of GNU build ID and path, so we'll need to capture
 both. Check out our previous article on
-[GNU build IDs](https://interrupt.memfault.com/blog/gnu-build-id-for-firmware)
+[GNU build IDs](@/blog/2019-05-29-gnu-build-id-for-firmware.md)
 for more info!
 
 An interesting wrinkle here is that the address range present in the compiled

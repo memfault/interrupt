@@ -41,7 +41,7 @@ An excellent overview of Embedded Linux Security fundamentals including encrypti
 - [A practical guide for cracking AES-128 encrypted firmware updates](https://gethypoxic.com/blogs/technical/a-practical-guide-for-cracking-aes-128-encrypted-firmware-updates) by Mark Kirschenbaum<br>
 A walk-through post about performing a Side Channel Attack (SCA) using [Chipwhisperer Hardware](https://www.newae.com/chipwhisperer). 
 - [Cortex-M – Debugging runtime memory corruption](https://m0agx.eu/2018/08/25/cortex-m-debugging-runtime-memory-corruption/)<br>
-A great guide on using the Memory Protection Unit (MPU) and Data Watchpoint and Trace Unit (DWT) to catch memory corruption at runtime. The post predates Chris' [post on the topic](https://interrupt.memfault.com/blog/cortex-m-watchpoints).
+A great guide on using the Memory Protection Unit (MPU) and Data Watchpoint and Trace Unit (DWT) to catch memory corruption at runtime. The post predates Chris' [post on the topic](@/blog/2020-09-16-cortex-m-watchpoints.md).
 - [Separation Between WiFi And Bluetooth Broken By The Spectra Co-Existence Attack](https://hackaday.com/2020/08/07/separation-between-wifi-and-bluetooth-broken-by-the-spectra-co-existence-attack/) by Jiska Classen and Francesco Gringoli<br>
 A talk given at DEF CON Safe Mode detailing Spectra, a new attack on combo WiFi/Bluetooth chips that can achieve a denial of service attack. 
 - [CMU 18-642: Embedded Software Engineering](https://users.ece.cmu.edu/~koopman/lectures/index.html#642)<br>

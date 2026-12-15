@@ -200,4 +200,4 @@ We are eager to gain insights into aspects we might have overlooked and address 
 
 >📚**Recommended Reading**
 >
->Fan of Rust? Check out our other Rust articles: [Asynchronous Rust on Cortex-M Microcontrollers](https://interrupt.memfault.com/blog/embedded-async-rust), [Rust for Low Power Digital Signal Processing](https://interrupt.memfault.com/blog/rust-for-digital-signal-processing), [From Zero to main(): Bare metal Rust](https://interrupt.memfault.com/blog/zero-to-main-rust-1).
+>Fan of Rust? Check out our other Rust articles: [Asynchronous Rust on Cortex-M Microcontrollers](@/blog/2023-07-19-embedded-async-rust.md), [Rust for Low Power Digital Signal Processing](@/blog/2020-02-04-rust-for-digital-signal-processing.md), [From Zero to main(): Bare metal Rust](@/blog/2019-12-17-zero-to-main-rust-1.md).

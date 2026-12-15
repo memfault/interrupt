@@ -163,9 +163,9 @@ application. For unit testing in embedded systems, you'll quickly encounter
 challenges like hardware dependencies. Look for tutorials that demonstrate
 techniques such as mocking and stubbing hardware interactions, which enable you
 to test software components in isolation. At this stage, reading these two
-articles—[Embedded C/C++ Unit Testing Basics](https://interrupt.memfault.com/blog/unit-testing-basics)
+articles—[Embedded C/C++ Unit Testing Basics](@/blog/2019-10-08-unit-testing-basics.md)
 and
-[Embedded C/C++ Unit Testing with Mocks](https://interrupt.memfault.com/blog/unit-test-mocking)—was
+[Embedded C/C++ Unit Testing with Mocks](@/blog/2020-05-12-unit-test-mocking.md)—was
 instrumental in guiding me in the right direction. These resources provide
 concrete patterns and frameworks that make applying the theory much more
 approachable.

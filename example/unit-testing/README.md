@@ -1,4 +1,4 @@
-Here are two examples from the Interrupt post [Embedded C/C++ Unit Testing Basics](https://interrupt.memfault.com/blog/unittests-cpputest). 
+Here are two examples from the Interrupt post [Embedded C/C++ Unit Testing Basics](https://interrupt.nordicsemi.com/blog/unittests-cpputest). 
 
 ## Initial Setup
 

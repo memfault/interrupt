@@ -15,10 +15,10 @@ Interrupt is a community for embedded software makers and professionals alike.
 Interrupt welcomes submissions on embedded software topics.
 
 Prior to getting in touch, you should get yourself acquainted with our
-[Code of Conduct](https://interrupt.memfault.com/code-of-conduct).
+[Code of Conduct](https://interrupt.nordicsemi.com/code-of-conduct).
 
 To submit your content, use the form on our
-[Contributing](https://interrupt.memfault.com/contributing) page, or open a pull
+[Contributing](https://interrupt.nordicsemi.com/contributing) page, or open a pull
 request!
 
 ## Running

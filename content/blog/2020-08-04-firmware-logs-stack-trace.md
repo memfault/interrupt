@@ -282,7 +282,7 @@ I look forward to your comments and tips in the comments.
 ## 🔗 References {#-references}
 
 <!-- prettier-ignore-start -->
-[^debug_fault]: [Debug faults on Cortex-M](https://interrupt.memfault.com/blog/cortex-m-hardfault-debug)
+[^debug_fault]: [Debug faults on Cortex-M](@/blog/2019-11-20-cortex-m-hardfault-debug.md)
 [^adamgreen]: [Adam Green's Github page](https://github.com/adamgreen)
 [^crashcatcher]: [CrashCatcher repository](https://github.com/adamgreen/CrashCatcher)
 [^crashdebug]: [CrashDebug repository](https://github.com/adamgreen/CrashDebug)

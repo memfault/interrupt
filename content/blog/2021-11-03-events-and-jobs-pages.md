@@ -8,7 +8,7 @@ taxonomies:
   - tyler
 ---
 
-François, Chris, and I started Interrupt 2.5 years ago because we wanted a repository of great embedded firmware content, which didn't exist. Looking back at all the posts that our [community contributors](https://interrupt.memfault.com/authors) have published, we think we've made a respectable attempt at this goal.
+François, Chris, and I started Interrupt 2.5 years ago because we wanted a repository of great embedded firmware content, which didn't exist. Looking back at all the posts that our [community contributors](/authors) have published, we think we've made a respectable attempt at this goal.
 
 Our goals for Interrupt were always more ambitious than just a blog with quality content. We wanted Interrupt to become a hub for everything related to embedded firmware. We wanted it to become a place where people go to learn more about firmware, discover meetups or events, find a job, or meet other developers in the embedded space.
 

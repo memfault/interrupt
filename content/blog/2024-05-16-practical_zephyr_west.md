@@ -1242,7 +1242,7 @@ We also managed to build an application for MCUs from different vendors: This is
 
 This article marks the **end of the _Practical Zephyr_ series**: I hope that I could get you past the steep section of Zephyr's learning curve, towards a more enjoyable and reasonable experience. There's still a ton to explore!
 
-A big **Thank You** to the team at [Memfault](https://memfault.com/) for their patience, the reviews, the invaluable feedback for these articles, and for maintaining the [Interrupt](https://interrupt.memfault.com/) blog!
+A big **Thank You** to the team at [Memfault](https://memfault.com/) for their patience, the reviews, the invaluable feedback for these articles, and for maintaining the [Interrupt](/) blog!
 
 
 

@@ -94,7 +94,7 @@ We won't assume any operating system, but - for the sake of simplicity - we'll b
 
 ## Disclaimer
 
-Several years have passed since this article series was first published. In an effort to keep things at least somewhat up to date, this article series has been updated to reflect more recent versions of Zephyr and the _nRF Connect SDK_, as well as the corresponding tools. Even though I tried really hard to update _everything_, you might still stumble upon some paths that might have been moved or files that are now named differently. If you happen to find mistakes, don't hesitate to make a pull request for the [Interrupt blog](https://interrupt.memfault.com/).
+Several years have passed since this article series was first published. In an effort to keep things at least somewhat up to date, this article series has been updated to reflect more recent versions of Zephyr and the _nRF Connect SDK_, as well as the corresponding tools. Even though I tried really hard to update _everything_, you might still stumble upon some paths that might have been moved or files that are now named differently. If you happen to find mistakes, don't hesitate to make a pull request for the [Interrupt blog](/).
 
 
 ## Installation

@@ -204,7 +204,7 @@ be implemented and used
 
 (See [How to write a bootloader from scratch (The Interrupt): Message passing to
 catch reboot
-loops](https://interrupt.memfault.com/blog/how-to-write-a-bootloader-from-scratch#message-passing-to-catch-reboot-loops)
+loops](@/blog/2019-08-13-how-to-write-a-bootloader-from-scratch.md#message-passing-to-catch-reboot-loops)
 for another example of this!)
 
 <!--
