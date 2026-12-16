@@ -94,7 +94,7 @@ EOF
 # Note that we're also removing the (non-loaded) gnu build ID section, because
 # the gnu build ID is computed over the program contents AND debug information;
 # 'strip' doesn't remove it by default.
-# See https://interrupt.memfault.com/blog/reproducible-firmware-builds for
+# See https://interrupt.nordicsemi.com/blog/reproducible-firmware-builds for
 # details!
 ❯ strip --remove-section=.note.gnu.build-id hello-no-debug hello-with-debug
 

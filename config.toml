@@ -1,4 +1,4 @@
-base_url = "https://interrupt.memfault.com"
+base_url = "https://interrupt.nordicsemi.com"
 title = "Interrupt"
 description = "A community and blog for embedded software makers"
 default_language = "en"

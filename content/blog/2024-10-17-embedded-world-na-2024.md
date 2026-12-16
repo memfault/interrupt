@@ -71,7 +71,7 @@ love a tool to help understand complex parts of a software stack better!
 ## Zephyr continues to gain popularity
 
 As we also noted
-[in our EW recap earlier this year](https://interrupt.memfault.com/blog/embedded-world-2024#zephyr-is-winning-hearts--minds),
+[in our EW recap earlier this year](@/blog/2024-04-25-embedded-world-2024.md#zephyr-is-winning-hearts--minds),
 Zephyr continued to come up in conversations with developers across the
 industry. We had a few people ask for advice on selecting the right RTOS,
 particularly asking for comparisons between RTOSs like Zephyr and FreeRTOS. A

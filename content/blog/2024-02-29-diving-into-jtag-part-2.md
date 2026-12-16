@@ -12,7 +12,7 @@ taxonomies:
   - zamuhrishka
 ---
 
-As noted in my previous article [Diving into JTAG protocol. Part 1 — Overview](https://interrupt.memfault.com/blog/diving-into-jtag-part1), JTAG was initially developed for testing integrated circuits and printed circuit boards. However, its potential for debugging was realized over time, and now JTAG has become the standard protocol for microcontroller debugging. Many Firmware and Embedded engineers first encountered it in this particular context.
+As noted in my previous article [Diving into JTAG protocol. Part 1 — Overview](@/blog/2023-11-29-diving-into-jtag-part1.md), JTAG was initially developed for testing integrated circuits and printed circuit boards. However, its potential for debugging was realized over time, and now JTAG has become the standard protocol for microcontroller debugging. Many Firmware and Embedded engineers first encountered it in this particular context.
 
 <!-- excerpt start -->
 
@@ -214,8 +214,8 @@ Thank you for your time! :)
 * [Cortex-M4.Technical Reference Manual](https://medium.com/@aliaksandr.kavalchuk/diving-into-jtag-protocol-part-2-debugging-56a566db3cf8#:~:text=Cortex%2DM4.Technical%20Reference%20Manual)
 * [ARM CoreSight Architecture Specification](https://documentation-service.arm.com/static/5f900a19f86e16515cdc041e?token=)
 * [DEBUGGING WITH JTAG](https://www.actuatedrobots.com/debugging-with-jtag/)
-* [Step-through debugging with no debugger on Cortex-M](https://interrupt.memfault.com/blog/cortex-m-debug-monitor)
-* [How do breakpoints even work?](https://interrupt.memfault.com/blog/cortex-m-breakpoints)
-* [A Deep Dive into ARM Cortex-M Debug Interfaces](https://interrupt.memfault.com/blog/a-deep-dive-into-arm-cortex-m-debug-interfaces?utm_source=platformio&utm_medium=piohome)
-* [Profiling Firmware on Cortex-M](https://interrupt.memfault.com/blog/profiling-firmware-on-cortex-m)
+* [Step-through debugging with no debugger on Cortex-M](@/blog/2020-07-29-cortex-m-debug-monitor.md)
+* [How do breakpoints even work?](@/blog/2020-06-17-cortex-m-breakpoints.md)
+* [A Deep Dive into ARM Cortex-M Debug Interfaces](@/blog/2019-08-06-a-deep-dive-into-arm-cortex-m-debug-interfaces.md)
+* [Profiling Firmware on Cortex-M](@/blog/2020-06-02-profiling-firmware-on-cortex-m.md)
 

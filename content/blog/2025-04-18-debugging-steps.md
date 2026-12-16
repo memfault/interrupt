@@ -72,7 +72,7 @@ Find the smallest possible change you can make that induces the bad state.
 Depending on when you last made a commit, this step might involve adding
 incremental changes between the last working commit and the current broken
 state. There's even a
-[great article](https://interrupt.memfault.com/blog/git-bisect) already on
+[great article](@/blog/2020-04-21-git-bisect.md) already on
 Interrupt about using git bisect to accomplish what I'm describing.
 
 Now that you have a general idea of where the problem may lie, it's time to
@@ -92,7 +92,7 @@ on some of the flags he uses and why they're important.
 ### Step 3 - Utilize All MCU Error Reporting Capabilities {#step-3---utilize-all-mcu-error-reporting-capabilities}
 
 Nearly every MCU I've worked with has some fault-reporting capability. A
-[fantastic Interrupt article](https://interrupt.memfault.com/blog/cortex-m-hardfault-debug)
+[fantastic Interrupt article](@/blog/2019-11-20-cortex-m-hardfault-debug.md)
 I find myself coming back to time and time again details hard fault handlers,
 specifically on Cortex-M platforms.
 

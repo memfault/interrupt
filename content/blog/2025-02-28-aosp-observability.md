@@ -235,7 +235,7 @@ content and tooling for AOSP device observability is sparse in comparison,
 leading many AOSP developers to build their own internal tools. And most AOSP
 developers end on a similar journey: they discover the limits of their apps
 observability tools, then they figure out they want to pull Android bugreports
-and [logcat device logs](https://interrupt.memfault.com/blog/device-logging),
+and [logcat device logs](@/blog/2023-12-20-device-logging.md),
 then they find a way to push the logs from the device instead of pull, and then
 they discover even more Android data they want to include, but would rather
 parse the data automatically, and do it for every device, not just the one

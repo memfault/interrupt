@@ -19,7 +19,7 @@ reading in the comments or [on the Interrupt Slack](https://interrupt.nordicsemi
 
 ## RTL Jobs
 
-[RTL Jobs](https://www.rtljobs.com) is a new job site for people who specialize in FPGA and RTL design created by [Nash Reilly](https://interrupt.memfault.com/authors/nash/). Follow the job site on Twitter at [@RTLjobs](https://twitter.com/RTLjobs).
+[RTL Jobs](https://www.rtljobs.com) is a new job site for people who specialize in FPGA and RTL design created by [Nash Reilly](/authors/nash/). Follow the job site on Twitter at [@RTLjobs](https://twitter.com/RTLjobs).
 
 ## Articles & Learning {#articles--learning}
 

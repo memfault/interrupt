@@ -365,7 +365,7 @@ end
 
 For more information about exactly what is happening above, feel free to read
 the short section in
-[Using PyPi Packages with GDB](https://interrupt.memfault.com/blog/using-pypi-packages-with-GDB#setting-syspath-within-gdbinit).
+[Using PyPi Packages with GDB](@/blog/2019-07-23-using-pypi-packages-with-GDB.md#setting-syspath-within-gdbinit).
 
 The first block **is required** to be able to use Python packages installed in
 the activated virtual environment, Conda environment, or non-default Python

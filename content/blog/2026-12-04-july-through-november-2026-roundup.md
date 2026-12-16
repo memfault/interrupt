@@ -66,7 +66,7 @@ Linux this fall!):
 
 - [A Practical Guide to Embedded Linux
   Logging](@/blog/2026-08-13-linux-logging.md) by
-  [Grace Henderson](https://interrupt.memfault.com/authors/grace/)
+  [Grace Henderson](/authors/grace/)
 - [Real-Time Video on Embedded Linux Cameras with
   WebRTC](@/blog/2026-11-20-real-time-video-webrtc.md) by
-  [Jake G. Wood](https://interrupt.memfault.com/authors/jakegwood/)
+  [Jake G. Wood](/authors/jakegwood/)

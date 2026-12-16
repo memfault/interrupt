@@ -32,13 +32,13 @@ your favorite Interrupt posts, now’s your chance.
 
 During these quick, 20-minute live sessions, we’ll get to know our contributors
 up close, ask them anything, and virtually throw tomatoes at our co-founder and
-host, [Tyler Hoffman](https://interrupt.memfault.com/authors/tyler/). Expect
+host, [Tyler Hoffman](/authors/tyler/). Expect
 unscripted conversations and candid discussions with real-world embedded
 engineers.
 
 📅 Join us for the inaugural episode on
 [Thursday, January 30, 2025, at 10:30 AM ET | 7:30 AM PT](https://www.youtube.com/watch?v=UPFhUrQa1bs).
-We’ll meet [Noah Pendleton](https://interrupt.memfault.com/authors/noah), MCU
+We’ll meet [Noah Pendleton](/authors/noah), MCU
 SDK Engineer at Memfault. Find us on
 [YouTube](https://www.youtube.com/@memfaultinc) to subscribe and save the date!
 
@@ -47,7 +47,7 @@ SDK Engineer at Memfault. Find us on
 _If you’ve contributed to Interrupt before and want to be a guest, contact
 [interrupt@memfault.com](mailto:interrupt@memfault.com). Interested in writing
 for Interrupt and joining us for Interrupt Live?
-[Pitch us a topic](https://interrupt.memfault.com/contributing). If it gets
+[Pitch us a topic](@/contributing.md). If it gets
 approved, we’ll work closely with you to get published._
 
 <!-- Interrupt Keep START -->

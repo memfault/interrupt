@@ -706,7 +706,7 @@ In practice, Zephyr also creates other symbols that are used to populate the dev
 
 For details, however, you'll need to refer to Zephyr's official documentation about the [device driver model](https://docs.zephyrproject.org/latest/kernel/drivers/index.html) and [instance-based APIs](https://docs.zephyrproject.org/latest/build/dts/api/api.html#devicetree-inst-apis), or watch the tutorial ["Mastering Zephyr Driver Development"](https://www.youtube.com/watch?v=o-f2qCd2AXo) by Gerard Marull Paretas from the Zephyr Development Summit 2022.
 
-There's also a blog post on this Interrupt blog about [building drivers on Zephyr](https://interrupt.memfault.com/blog/building-drivers-on-zephyr).
+There's also a blog post on this Interrupt blog about [building drivers on Zephyr](@/blog/2020-07-23-building-drivers-on-zephyr.md).
 
 
 ### Summary
@@ -1350,7 +1350,7 @@ The following are great resources when it comes to Zephyr and are worth a read _
 - If you want to know more about pin control, have a look at [Zephyr's official documentation](https://docs.zephyrproject.org/latest/hardware/pinctrl/index.html) and definitely watch the presentation [Deep Dive into Pin Control in Zephyr](https://www.youtube.com/watch?v=bcTekbGN-Pk) by Gerard Marull Paretas from the Zephyr Development Summit 2022.
 - A more concise presentation about [How to use Zephyr Pin Control (pinctrl) for pin multiplexing and configuration](https://www.zephyrproject.org/how-to-use-zephyr-pin-control-pinctrl-for-pin-multiplexing-and-configuration/) is available on the Zephyr blog.
 - If you want to know more about driver development, watch the [Tutorial: Mastering Zephyr Driver Development](https://www.youtube.com/watch?v=o-f2qCd2AXo) by Gerard Marull Paretas from the Zephyr Development Summit 2022.
-- There's also a blog post on this Interrupt blog about [building drivers on Zephyr](https://interrupt.memfault.com/blog/building-drivers-on-zephyr).
+- There's also a blog post on this Interrupt blog about [building drivers on Zephyr](@/blog/2020-07-23-building-drivers-on-zephyr.md).
 
 Finally, have a look at the files in the [accompanying GitHub repository](https://github.com/lmapii/practical-zephyr/tree/main/04_practice) and I hope I'll see you again in the next article!
 
@@ -1392,6 +1392,6 @@ Finally, have a look at the files in the [accompanying GitHub repository](https:
 [zephyr-ds-2022-driver-dev]: https://www.youtube.com/watch?v=o-f2qCd2AXo
 [zephyr-ds-2022-pinctrl]: https://www.youtube.com/watch?v=bcTekbGN-Pk
 
-[interrupt-drivers-on-zephyr]: https://interrupt.memfault.com/blog/building-drivers-on-zephyr
+[interrupt-drivers-on-zephyr]: @/blog/2020-07-23-building-drivers-on-zephyr.md
 
 -->

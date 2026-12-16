@@ -265,7 +265,7 @@ The register access defines which register is placed between `TDI` and `TDO` for
 each instruction.
 
 As discussed in
-[Part 1](https://interrupt.memfault.com/blog/diving-into-jtag-part1), various
+[Part 1](@/blog/2023-11-29-diving-into-jtag-part1.md), various
 codes placed in the instruction register can select various internal registers
 as a data register: `BYPASS`, `IDCODE`, `BSR`. The `REGISTER_ACCESS` attribute
 determines which instruction will connect which register as a data register. For
@@ -334,13 +334,13 @@ is:
   number in the `BSR` register.
 - **Cell Type (BC_1, BC_2, etc.):** Indicates the cell class defined by IEEE
   1149.1. This may sound familiar because we discussed scan cell types in
-  [the last article](https://interrupt.memfault.com/blog/diving-into-jtag-part-3#the-boundary-scan-cells).
+  [the last article](@/blog/2024-03-22-diving-into-jtag-part-3.md#the-boundary-scan-cells).
 - **Bound Signal:** For example, `Y(1)`, `A(1)` specifies the logical name of
   the signal bound to this cell.
 - **Mode of Operation:** Indicates the cell's function: `input`, `output2`,
   `output3`, `bidir`, `control` or `controlr`. We also touched these functions
   in
-  [the previous article](https://interrupt.memfault.com/blog/diving-into-jtag-part-3#the-boundary-scan-register-bsr).
+  [the previous article](@/blog/2024-03-22-diving-into-jtag-part-3.md#the-boundary-scan-register-bsr).
 - **Additional Parameters:** These include initial values or conditions for
   specific modes of cell operation. For example, for the STM32F407VG
   microcontroller, these additional parameters are as follows:

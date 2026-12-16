@@ -1,4 +1,4 @@
-# Check out https://interrupt.memfault.com/blog/building-a-cli-for-firmware-projects
+# Check out https://interrupt.nordicsemi.com/blog/building-a-cli-for-firmware-projects
 # for reference on writing Invoke tasks for firmware
 
 from invoke import Collection, Config, task

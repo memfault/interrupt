@@ -78,13 +78,13 @@ What have you been reading? Share in the comments or
 - [**Friday, Mar 7 | Interrupt Live with Steve Noonan**](https://www.youtube.com/live/dwL-PI7TuDY)<br>
   Tyler Hoffman catches up with Interrupt author Steve Noonan to unpack the
   journey and reasoning behind his latest Interrupt contribution:
-  [Why std::this_thread::sleep_for() is broken on ESP32](https://interrupt.memfault.com/blog/why-sleep-for-is-broken-on-esp32).
+  [Why std::this_thread::sleep_for() is broken on ESP32](@/blog/2025-02-20-why-sleep-for-is-broken-on-esp32.md).
   Join us on [**YouTube Live**](https://www.youtube.com/live/dwL-PI7TuDY) at 9AM
   PT | 12PM ET | 6PM CET.
 
 - [**Friday, Mar 28 | Interrupt Live with Mark Schulte**](https://www.youtube.com/live/aeCQiL1e75Y)<br>
   On this episode of Interrupt Live, Tyler is joined by Mark Schulte, author of
-  [A Schematic Review Checklist for Firmware Engineers](https://interrupt.memfault.com/blog/schematic-review-checklist).
+  [A Schematic Review Checklist for Firmware Engineers](@/blog/2024-07-18-schematic-review-checklist.md).
   They’ll discuss key aspects of firmware reliability, including architecture,
   unit testing, hardware-in-the-loop (HIL) testing, automated testing, firmware
   rollouts, monitoring, and user feedback. Join us on

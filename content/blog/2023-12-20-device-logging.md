@@ -294,7 +294,7 @@ Logging is a fundamental part of our day-to-day debugging toolset, and it's hard
 
 * [Logging v. instrumentation](https://peter.bourgon.org/blog/2016/02/07/logging-v-instrumentation.html)
 * [Tracing: structured logging, but better in every way](https://andydote.co.uk/2023/09/19/tracing-is-better/)
-* [Debugging Android Devices](https://interrupt.memfault.com/blog/debugging-android-devices)
+* [Debugging Android Devices](@/blog/2023-08-16-debugging-android-devices.md)
 
 
 ## References {.no_toc}

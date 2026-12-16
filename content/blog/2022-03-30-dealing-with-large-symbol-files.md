@@ -591,7 +591,7 @@ Using it goes something like this:
 ```bash
 # build with clang, with -gembed-source.
 # also strip the current working directory from the debug prefixes:
-# https://interrupt.memfault.com/blog/reproducible-firmware-builds#fdebug-prefix-map
+# https://interrupt.nordicsemi.com/blog/reproducible-firmware-builds#fdebug-prefix-map
 ❯ clang -gdwarf-5 -gembed-source -fdebug-prefix-map=$(pwd)=. hello.c -o hello.embedsource
 ```
 

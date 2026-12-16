@@ -79,7 +79,7 @@ we're looking at, we need to know its PC. With the current PC of the thread, we
 can search through all segments and see which segment it falls into.
 
 But how do we get the current PC for each thread? Recall in our last article
-[we briefly touched on all the different types of `PT_NOTE` segments that existed](https://interrupt.memfault.com/blog/linux-coredumps-part-1#program-headers-and-segments).
+[we briefly touched on all the different types of `PT_NOTE` segments that existed](@/blog/2025-02-14-linux-coredumps-part-1.md#program-headers-and-segments).
 One note in particular, `NT_PRSTATUS` is of interest here. This note contains
 information about each process. Here[^prstatus] is the layout of the note
 description:

@@ -180,7 +180,7 @@ window. Let's look at the state of the output to which the button is connected:
 <iframe width="100%" height="600px" src="https://youtube.com/embed/DrXdemXd80I" frameborder="0" allowfullscreen></iframe>
 
 > **Note:** As mentioned in the article
-> [Diving into JTAG. Part 3 - Boundary Scan](https://interrupt.memfault.com/blog/diving-into-jtag-part-3),
+> [Diving into JTAG. Part 3 - Boundary Scan](@/blog/2024-03-22-diving-into-jtag-part-3.md),
 > there can be several scan cells per pin, and here you can see two of them: one
 > for receiving and one for transmitting. When the controller transmits
 > something, the receiving scan cell duplicates this signal, as seen in the
