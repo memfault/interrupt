@@ -1,0 +1,2 @@
+# Send every path on interrupt.memfault.com to the same path on the new domain.
+/* https://interrupt.nordicsemi.com/:splat 302
