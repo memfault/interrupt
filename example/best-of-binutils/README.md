@@ -7,7 +7,7 @@ Example code used while writing the Best of GNU Binutils interrupt post. Two dir
 - mylib_desktop - Some example code used for static libraries which can be compiled locally
 
 The article also referenced a Zephyr example build. Detailed instructions about how to set up the
-project can be found [here](https://docs.zephyrproject.org/latest/getting_started/index.html)
+project can be found [here](https://docs.zephyrproject.org/latest/develop/getting_started/index.html)
 
 Once the project is set up, the demo app can be built by:
 
