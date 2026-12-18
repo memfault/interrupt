@@ -19,6 +19,8 @@
   {
     "@context": "https://schema.org",
     "@type": "{% if kind == 'article' %}BlogPosting{% else %}WebSite{% endif %}",
+    {% if kind != 'article' %}{% set alt_name = config.title ~ " by " ~ config.extra.author_name %}"name": {{ config.title | json_encode() | safe }},
+    "alternateName": {{ alt_name | json_encode() | safe }},{% endif %}
     "headline": {{ title | json_encode() | safe }},
     {% if description %}"description": {{ description | striptags | trim | json_encode() | safe }},{% endif %}
     "url": "{{ permalink | safe }}",
